@@ -3,7 +3,7 @@
   # Ported from ~/dotfiles/tmux/.tmux.conf. TPM is replaced by Home Manager's
   # plugin support, and the grey theme is dropped in favour of the terminal's
   # own surface colours.
-  flake.homeModules.tmux = { pkgs, ... }: {
+  flake.modules.homeManager.tmux = { pkgs, ... }: {
     programs.tmux = {
       enable = true;
       mouse = true;

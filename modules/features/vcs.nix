@@ -4,7 +4,7 @@ let
 in
 {
 
-  flake.homeModules.vcs = { pkgs, ... }: {
+  flake.modules.homeManager.vcs = { pkgs, ... }: {
     programs.git = {
       enable = true;
       settings = {

@@ -9,7 +9,7 @@
 }:
 
 {
-  flake.nixosModules.theming = { pkgs, lib, ... }: {
+  flake.modules.nixos.theming = { pkgs, lib, ... }: {
     # Yaru (Ubuntu's theme) for GTK, icons, cursors and sounds.
     environment.systemPackages = with pkgs; [
       # yaru-theme ships a "Yaru session" .desktop file, which GDM would list

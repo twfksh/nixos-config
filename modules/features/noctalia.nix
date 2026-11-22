@@ -15,7 +15,7 @@
 }:
 
 {
-  flake.nixosModules.noctalia = { ... }: {
+  flake.modules.nixos.noctalia = { ... }: {
     programs.noctalia = {
       enable = true;
 
@@ -25,7 +25,7 @@
     };
   };
 
-  flake.homeModules.noctalia = { ... }: {
+  flake.modules.homeManager.noctalia = { ... }: {
     programs.noctalia = {
       enable = true;
 

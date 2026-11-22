@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.audio = { ... }: {
+  flake.modules.nixos.audio = { ... }: {
     # Enable sound with PipeWire.
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;

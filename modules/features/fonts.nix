@@ -1,6 +1,6 @@
 { ... }: {
 
-  flake.nixosModules.fonts = { pkgs, ... }: {
+  flake.modules.nixos.fonts = { pkgs, ... }: {
     # UI font: Ubuntu Sans. Monospace: JetBrains Mono. Maple Mono NF is
     # available for editors/terminals, and Symbols Nerd Font Mono supplies icon
     # glyphs that JetBrains Mono lacks.

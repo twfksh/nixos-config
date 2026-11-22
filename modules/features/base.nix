@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.base = { pkgs, ... }: {
+  flake.modules.nixos.base = { pkgs, ... }: {
     # Enable flakes.
     nix.settings.experimental-features = [
       "nix-command"

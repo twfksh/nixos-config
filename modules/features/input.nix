@@ -9,7 +9,7 @@
 }:
 
 {
-  flake.nixosModules.input = { ... }: {
+  flake.modules.nixos.input = { ... }: {
     # Configure keymap. NixOS exports this to Wayland sessions through
     # XKB_DEFAULT_LAYOUT as well as writing the X11 configuration.
     services.xserver.xkb = {

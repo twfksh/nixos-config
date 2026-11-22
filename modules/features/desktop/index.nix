@@ -12,7 +12,7 @@ let
   inherit (config.my.desktop) sessions;
 in
 {
-  flake.nixosModules.desktop = { ... }: {
-    imports = map (session: self.nixosModules."desktop-${session}") sessions;
+  flake.modules.nixos.desktop = { ... }: {
+    imports = map (session: self.modules.nixos."desktop-${session}") sessions;
   };
 }

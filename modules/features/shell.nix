@@ -14,12 +14,12 @@ let
   ];
 in {
 
-  flake.nixosModules.shell = { pkgs, ... }: {
+  flake.modules.nixos.shell = { pkgs, ... }: {
     programs.zsh.enable = true;
     users.defaultUserShell = pkgs.zsh;
   };
 
-  flake.homeModules.shell = { lib, ... }: {
+  flake.modules.homeManager.shell = { lib, ... }: {
     home.sessionPath = userBinDirs;
 
     programs.zsh = {

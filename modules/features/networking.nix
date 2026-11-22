@@ -4,7 +4,7 @@ let
 in
 {
 
-  flake.nixosModules.networking = { ... }: {
+  flake.modules.nixos.networking = { ... }: {
     networking.hostName = identity.hostname;
 
     # Enable networking.

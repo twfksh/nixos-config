@@ -4,7 +4,7 @@ let
 in
 {
 
-  flake.nixosModules.users = { pkgs, ... }: {
+  flake.modules.nixos.users = { pkgs, ... }: {
     users.users.${identity.username} = {
       isNormalUser = true;
       # Pinned so the rootless Docker socket path can be derived declaratively.

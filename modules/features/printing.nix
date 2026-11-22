@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.printing = { ... }: {
+  flake.modules.nixos.printing = { ... }: {
     # Enable CUPS to print documents.
     services.printing.enable = true;
   };

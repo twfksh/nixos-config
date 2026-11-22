@@ -15,7 +15,7 @@ let
   inherit (config.my.desktop) displayManager;
 in
 {
-  flake.nixosModules.displayManager =
+  flake.modules.nixos.displayManager =
     { lib, pkgs, ... }:
     {
       services.displayManager.gdm.enable = lib.mkIf (displayManager == "gdm") true;

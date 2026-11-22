@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.homeModules.zed = { pkgs, ... }:
+  flake.modules.homeManager.zed = { pkgs, ... }:
     let
       # Zed feeds the buffer on stdin and reads the formatted text from stdout, so
       # every external formatter below is invoked in stdin->stdout mode.

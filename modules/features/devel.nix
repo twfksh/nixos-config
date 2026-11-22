@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.devel = { pkgs, ... }: {
+  flake.modules.nixos.devel = { pkgs, ... }: {
     # Installed system-wide so every editor and shell finds them on PATH.
     environment.systemPackages = with pkgs; [
       # Editors. Installed system-wide.
@@ -66,7 +66,7 @@
   };
 
   # Development environment tooling installed in the user profile.
-  flake.homeModules.devel = { pkgs, ... }: {
+  flake.modules.homeManager.devel = { pkgs, ... }: {
     home.packages = with pkgs; [
       devenv
     ];

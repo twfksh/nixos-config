@@ -1,24 +1,24 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.systemConfiguration = { pkgs, lib, ... }: {
+  flake.modules.nixos.systemConfiguration = { pkgs, lib, ... }: {
     imports = [
-      self.nixosModules.systemHardware
-      self.nixosModules.base
-      self.nixosModules.devel
-      self.nixosModules.networking
-      self.nixosModules.ssh
-      self.nixosModules.docker
-      self.nixosModules.input
-      self.nixosModules.desktop
-      self.nixosModules.displayManager
-      self.nixosModules.terminal
-      self.nixosModules.homeManager
-      self.nixosModules.theming
-      self.nixosModules.fonts
-      self.nixosModules.audio
-      self.nixosModules.printing
-      self.nixosModules.users
-      self.nixosModules.shell
+      self.modules.nixos.systemHardware
+      self.modules.nixos.base
+      self.modules.nixos.devel
+      self.modules.nixos.networking
+      self.modules.nixos.ssh
+      self.modules.nixos.docker
+      self.modules.nixos.input
+      self.modules.nixos.desktop
+      self.modules.nixos.displayManager
+      self.modules.nixos.terminal
+      self.modules.nixos.homeManager
+      self.modules.nixos.theming
+      self.modules.nixos.fonts
+      self.modules.nixos.audio
+      self.modules.nixos.printing
+      self.modules.nixos.users
+      self.modules.nixos.shell
     ];
 
     # Use the systemd-boot EFI boot loader.

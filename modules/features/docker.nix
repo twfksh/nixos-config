@@ -4,7 +4,7 @@ let
 in
 {
 
-  flake.nixosModules.docker = { config, ... }: {
+  flake.modules.nixos.docker = { config, ... }: {
     # Rootless Docker: a per-user dockerd managed by a systemd user service.
     # It starts on login and stops at logout (no linger).
     virtualisation.docker.rootless = {

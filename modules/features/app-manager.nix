@@ -8,7 +8,7 @@
 }:
 
 {
-  flake.homeModules.appManager = { pkgs, ... }: {
+  flake.modules.homeManager.appManager = { pkgs, ... }: {
     home.packages = [
       inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];

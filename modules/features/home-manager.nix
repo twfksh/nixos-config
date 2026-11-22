@@ -11,7 +11,7 @@ let
 in
 {
 
-  flake.nixosModules.homeManager = { ... }: {
+  flake.modules.nixos.homeManager = { ... }: {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
 
     home-manager = {
@@ -25,18 +25,18 @@ in
 
       users.${identity.username} = {
         imports = [
-          self.homeModules.shell
-          self.homeModules.devel
-          self.homeModules.appManager
-          self.homeModules.terminal
-          self.homeModules.tmux
-          self.homeModules.zed
-          self.homeModules.vcs
-          self.homeModules.nvim
+          self.modules.homeManager.shell
+          self.modules.homeManager.devel
+          self.modules.homeManager.appManager
+          self.modules.homeManager.terminal
+          self.modules.homeManager.tmux
+          self.modules.homeManager.zed
+          self.modules.homeManager.vcs
+          self.modules.homeManager.nvim
         ]
         ++ lib.optionals (builtins.elem "hyprland" sessions) [
-          self.homeModules.hyprland
-          self.homeModules.noctalia
+          self.modules.homeManager.hyprland
+          self.modules.homeManager.noctalia
         ];
 
         # Matches the system install date. Home Manager state versions are

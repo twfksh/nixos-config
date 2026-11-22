@@ -2,7 +2,7 @@
 # Keep this in sync with the machine's actual hardware; prefer editing
 # system/configuration.nix or modules/features/* for everything else.
 { self, inputs, ... }: {
-  flake.nixosModules.systemHardware = { config, lib, pkgs, modulesPath, ... }: {
+  flake.modules.nixos.systemHardware = { config, lib, pkgs, modulesPath, ... }: {
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
     ];

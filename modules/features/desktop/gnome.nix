@@ -9,7 +9,7 @@
 }:
 
 {
-  flake.nixosModules.desktop-gnome = { pkgs, lib, ... }: {
+  flake.modules.nixos.desktop-gnome = { pkgs, lib, ... }: {
     services.desktopManager.gnome.enable = true;
 
     # Trim a few unused GNOME default apps.

@@ -1,6 +1,6 @@
 { self, inputs, config, ... }: {
 
-  flake.homeModules.nvim = { pkgs, ... }: {
+  flake.modules.homeManager.nvim = { pkgs, ... }: {
     programs.neovim = {
       enable = true;
 

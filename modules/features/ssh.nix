@@ -4,7 +4,7 @@ let
 in
 {
 
-  flake.nixosModules.ssh = { ... }: {
+  flake.modules.nixos.ssh = { ... }: {
     # OpenSSH server. Password authentication is on so the first login from a
     # phone works without pre-installing a key; turn it off once a key is
     # deployed (see the note below).

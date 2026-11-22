@@ -18,7 +18,7 @@ let
   monstar = builtins.elem "hyprland" config.my.desktop.sessions;
 in
 {
-  flake.nixosModules.terminal = { pkgs, lib, ... }: {
+  flake.modules.nixos.terminal = { pkgs, lib, ... }: {
     environment.systemPackages =
       lib.optionals ghostty [
         pkgs.ghostty
@@ -50,7 +50,7 @@ in
     };
   };
 
-  flake.homeModules.terminal = { pkgs, lib, ... }: {
+  flake.modules.homeManager.terminal = { pkgs, lib, ... }: {
     # Ghostty config, ported from ~/dotfiles/ghostty/.config/ghostty/config.
     programs.ghostty = lib.mkIf ghostty {
       enable = true;

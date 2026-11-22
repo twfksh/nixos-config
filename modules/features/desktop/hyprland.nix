@@ -51,8 +51,8 @@ let
   ];
 in
 {
-  flake.nixosModules.desktop-hyprland = { ... }: {
-    imports = [ self.nixosModules.noctalia ];
+  flake.modules.nixos.desktop-hyprland = { ... }: {
+    imports = [ self.modules.nixos.noctalia ];
 
     programs.hyprland.enable = true;
 
@@ -61,7 +61,7 @@ in
     security.polkit.enable = true;
   };
 
-  flake.homeModules.hyprland = { ... }: {
+  flake.modules.homeManager.hyprland = { ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
 
