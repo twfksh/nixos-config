@@ -4,10 +4,15 @@
   # so it belongs in Home Manager rather than environment.systemPackages.
 
   inputs,
+  self,
   ...
 }:
 
 {
+  flake.modules.nixos.appManager = {
+    home-manager.sharedModules = [ self.modules.homeManager.appManager ];
+  };
+
   flake.modules.homeManager.appManager = { pkgs, ... }: {
     home.packages = [
       inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default

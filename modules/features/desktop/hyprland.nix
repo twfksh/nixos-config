@@ -53,6 +53,7 @@ in
 {
   flake.modules.nixos.desktop-hyprland = { ... }: {
     imports = [ self.modules.nixos.noctalia ];
+    home-manager.sharedModules = [ self.modules.homeManager.hyprland ];
 
     programs.hyprland.enable = true;
 

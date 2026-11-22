@@ -1,5 +1,9 @@
 { self, inputs, ... }: {
 
+  flake.modules.nixos.tmux = {
+    home-manager.sharedModules = [ self.modules.homeManager.tmux ];
+  };
+
   # Ported from ~/dotfiles/tmux/.tmux.conf. TPM is replaced by Home Manager's
   # plugin support, and the grey theme is dropped in favour of the terminal's
   # own surface colours.

@@ -1,5 +1,9 @@
 { self, inputs, ... }: {
 
+  flake.modules.nixos.zed = {
+    home-manager.sharedModules = [ self.modules.homeManager.zed ];
+  };
+
   flake.modules.homeManager.zed = { pkgs, ... }:
     let
       # Zed feeds the buffer on stdin and reads the formatted text from stdout, so

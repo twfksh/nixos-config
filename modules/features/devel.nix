@@ -1,14 +1,13 @@
 { self, inputs, ... }: {
 
   flake.modules.nixos.devel = { pkgs, ... }: {
+    home-manager.sharedModules = [ self.modules.homeManager.devel ];
+
     # Installed system-wide so every editor and shell finds them on PATH.
     environment.systemPackages = with pkgs; [
-      # Editors. Installed system-wide.
-      zed-editor
+      # Editors. Zed is owned by the zed Home Manager aspect; VS Code's binary
+      # is here because the codelldb wrapper below uses its bundled adapter.
       vscode
-      (writeShellScriptBin "zed" ''
-        exec ${zed-editor}/bin/zeditor "$@"
-      '')
 
       # Languages and runtimes
       go

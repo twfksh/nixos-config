@@ -4,6 +4,10 @@ let
 in
 {
 
+  flake.modules.nixos.vcs = {
+    home-manager.sharedModules = [ self.modules.homeManager.vcs ];
+  };
+
   flake.modules.homeManager.vcs = { pkgs, ... }: {
     programs.git = {
       enable = true;

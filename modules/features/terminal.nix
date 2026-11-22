@@ -19,6 +19,8 @@ let
 in
 {
   flake.modules.nixos.terminal = { pkgs, lib, ... }: {
+    home-manager.sharedModules = [ self.modules.homeManager.terminal ];
+
     environment.systemPackages =
       lib.optionals ghostty [
         pkgs.ghostty
@@ -154,11 +156,6 @@ in
           copy-on-select = true
         '';
       })
-      {
-        # fastfetch config. The logo is fastfetch's own ASCII art, so nothing
-        # has to be substituted into the file.
-        "fastfetch/config.jsonc".source = ../../apps/fastfetch/config.jsonc;
-      }
     ];
   };
 }

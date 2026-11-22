@@ -16,6 +16,8 @@
 
 {
   flake.modules.nixos.noctalia = { ... }: {
+    home-manager.sharedModules = [ self.modules.homeManager.noctalia ];
+
     programs.noctalia = {
       enable = true;
 

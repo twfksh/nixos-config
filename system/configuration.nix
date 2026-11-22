@@ -12,13 +12,18 @@
       self.modules.nixos.desktop
       self.modules.nixos.displayManager
       self.modules.nixos.terminal
-      self.modules.nixos.homeManager
       self.modules.nixos.theming
       self.modules.nixos.fonts
       self.modules.nixos.audio
       self.modules.nixos.printing
       self.modules.nixos.users
       self.modules.nixos.shell
+      self.modules.nixos.appManager
+      self.modules.nixos.tmux
+      self.modules.nixos.zed
+      self.modules.nixos.vcs
+      self.modules.nixos.nvim
+      self.modules.nixos.fastfetch
     ];
 
     # Use the systemd-boot EFI boot loader.

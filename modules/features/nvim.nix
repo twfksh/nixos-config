@@ -1,5 +1,9 @@
 { self, inputs, config, ... }: {
 
+  flake.modules.nixos.nvim = {
+    home-manager.sharedModules = [ self.modules.homeManager.nvim ];
+  };
+
   flake.modules.homeManager.nvim = { pkgs, ... }: {
     programs.neovim = {
       enable = true;

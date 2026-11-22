@@ -14,9 +14,10 @@ let
   ];
 in {
 
-  flake.modules.nixos.shell = { pkgs, ... }: {
+  flake.modules.nixos.shell = { ... }: {
+    home-manager.sharedModules = [ self.modules.homeManager.shell ];
+
     programs.zsh.enable = true;
-    users.defaultUserShell = pkgs.zsh;
   };
 
   flake.modules.homeManager.shell = { lib, ... }: {
