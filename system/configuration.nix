@@ -8,8 +8,9 @@
       self.nixosModules.networking
       self.nixosModules.ssh
       self.nixosModules.docker
+      self.nixosModules.input
       self.nixosModules.desktop
-      self.nixosModules.power
+      self.nixosModules.displayManager
       self.nixosModules.terminal
       self.nixosModules.homeManager
       self.nixosModules.theming

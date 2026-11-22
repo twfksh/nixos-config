@@ -1,6 +1,13 @@
-{ self, inputs, config, ... }:
+{
+  self,
+  inputs,
+  config,
+  lib,
+  ...
+}:
 let
   identity = config.identity;
+  inherit (config.my.desktop) sessions;
 in
 {
 
@@ -20,11 +27,16 @@ in
         imports = [
           self.homeModules.shell
           self.homeModules.devel
+          self.homeModules.appManager
           self.homeModules.terminal
           self.homeModules.tmux
           self.homeModules.zed
           self.homeModules.vcs
           self.homeModules.nvim
+        ]
+        ++ lib.optionals (builtins.elem "hyprland" sessions) [
+          self.homeModules.hyprland
+          self.homeModules.noctalia
         ];
 
         # Matches the system install date. Home Manager state versions are

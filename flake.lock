@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "app-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788333476,
+        "narHash": "sha256-IwQl5gyMcIP+1dXMED7C+zeo9PrezO4EQ1yML/RnHAI=",
+        "owner": "kem-a",
+        "repo": "AppManager",
+        "rev": "7d9d53ef8995b39d6c919462712a88d6076af49a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kem-a",
+        "ref": "v3.8.0",
+        "repo": "AppManager",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -53,6 +74,27 @@
         "type": "github"
       }
     },
+    "monstar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794493571,
+        "narHash": "sha256-iLVtBlKK9Xxnk8igr5JlA3zVmuUgaXmn4Vjm0o6+pkY=",
+        "owner": "rockorager",
+        "repo": "monstar",
+        "rev": "12550b1df5fc7aeb47847197a57f8fa8939e73c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rockorager",
+        "ref": "v1.2.0",
+        "repo": "monstar",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1792773339,
@@ -102,9 +144,11 @@
     },
     "root": {
       "inputs": {
+        "app-manager": "app-manager",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "monstar": "monstar",
         "nixpkgs": "nixpkgs",
         "wrapper-modules": "wrapper-modules"
       }

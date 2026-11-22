@@ -2,7 +2,10 @@
 
   flake.nixosModules.base = { pkgs, ... }: {
     # Enable flakes.
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
 
     # Allow unfree packages.
     nixpkgs.config.allowUnfree = true;
@@ -23,6 +26,9 @@
 
     time.timeZone = "Asia/Dhaka";
     i18n.defaultLocale = "en_US.UTF-8";
+
+    # The one browser, shared by every desktop session.
+    programs.firefox.enable = true;
 
     environment.systemPackages = with pkgs; [
       htop

@@ -1,18 +1,24 @@
-{ self, inputs, ... }: {
+{
+  # Appearance shared by every session: GTK theme, icons, cursors, fonts and
+  # the sound theme name. GNOME-only settings (Shell, mutter, the dock, window
+  # decorations) live in `desktop/gnome.nix`.
 
+  self,
+  inputs,
+  ...
+}:
+
+{
   flake.nixosModules.theming = { pkgs, lib, ... }: {
-    # Yaru (Ubuntu's theme) for GTK, icons, cursors, sounds and the GNOME Shell.
+    # Yaru (Ubuntu's theme) for GTK, icons, cursors and sounds.
     environment.systemPackages = with pkgs; [
       # yaru-theme ships a "Yaru session" .desktop file, which GDM would list
-      # next to GNOME. Strip it so GDM only offers GNOME.
+      # next to GNOME. Strip it so the login screen only offers real sessions.
       (yaru-theme.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           rm -rf "$out/share/wayland-sessions"
         '';
       }))
-      gnomeExtensions.user-themes
-      gnomeExtensions.rounded-window-corners-reborn
-      gnomeExtensions.dash-to-dock
     ];
 
     # Cursor for XWayland and other non-GNOME clients.
@@ -21,8 +27,8 @@
       XCURSOR_SIZE = "24";
     };
 
-    # System-wide defaults. These live in the dconf file-db, so values set by
-    # the user in GNOME Settings/Tweaks still take priority.
+    # Defaults for GTK applications in any session. These live in the dconf
+    # file-db, so values set by the user still take priority.
     programs.dconf.profiles.user.databases = [
       {
         settings = {
@@ -37,56 +43,8 @@
             document-font-name = "Ubuntu Sans 11";
             monospace-font-name = "JetBrains Mono 13";
           };
-
-          "org/gnome/desktop/sound" = {
-            theme-name = "Yaru";
-            input-feedback-sounds = true;
-          };
-
-          "org/gnome/desktop/wm/preferences" = {
-            button-layout = ":minimize,maximize,close";
-            titlebar-font = "Ubuntu Sans Bold 11";
-            # Fixed workspace count; only honoured while dynamic-workspaces
-            # (org/gnome/mutter) is disabled.
-            num-workspaces = lib.gvariant.mkInt32 4;
-          };
-
-          "org/gnome/mutter" = {
-            dynamic-workspaces = false;
-          };
-
-          # GNOME Shell (top bar, overview, lock screen) theming needs the
-          # User Themes extension, since Shell has no built-in theme setting.
-          "org/gnome/shell" = {
-            enabled-extensions = [
-              "user-theme@gnome-shell-extensions.gcampax.github.com"
-              "rounded-window-corners@fxgn"
-              "dash-to-dock@micxgx.gmail.com"
-            ];
-          };
-
-          "org/gnome/shell/extensions/user-theme" = {
-            name = "Yaru-dark";
-          };
-
-          # Ubuntu-style dock: bottom, smart auto-hide. Replaces the Overview dash.
-          "org/gnome/shell/extensions/dash-to-dock" = {
-            dock-position = "BOTTOM";
-            dock-fixed = false;
-            extend-height = false;
-            autohide = true;
-            intellihide = true;
-            intellihide-mode = "ALL_WINDOWS";
-            dash-max-icon-size = lib.gvariant.mkInt32 40;
-            click-action = "minimize";
-            isolate-workspaces = true;
-            show-trash = false;
-            show-mounts = false;
-            transparency-mode = "DEFAULT";
-          };
         };
       }
     ];
   };
-
 }
