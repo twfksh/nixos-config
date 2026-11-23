@@ -19,6 +19,7 @@
       self.modules.nixos.users
       self.modules.nixos.shell
       self.modules.nixos.appManager
+      self.modules.nixos.flatpak
       self.modules.nixos.tmux
       self.modules.nixos.zed
       self.modules.nixos.vcs

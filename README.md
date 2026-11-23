@@ -37,6 +37,11 @@ a feature, add a file. Home Manager modules are collected in
    internet access.
 6. Install the Rust toolchain once: `rustup default stable`.
 7. Open Zed. Its extensions install on first launch.
+8. Add the Flathub remote once with
+   `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`.
+   Install apps with `flatpak install flathub <app-id>` and launch them with
+   `flatpak run <app-id>`. Flatpak state lives in `/var/lib/flatpak`, outside
+   Nix generations.
 
 ## Desktops
 
@@ -74,6 +79,9 @@ nix flake update                                # update inputs
   `modules/features/app-manager.nix`. Its flake input is pinned to a release tag
   in `flake.nix`; the same module sets the defaults for double-clicking
   AppImages and for `appimg://` install links.
+- Flatpak is enabled in `modules/features/flatpak.nix`. GNOME's XDG portals
+  handle file choosers and permissions; remotes and apps are managed with the
+  `flatpak` CLI rather than in Nix. See [First-time setup](#first-time-setup).
 - Terminal: Ghostty. tmux uses vim-tmux-navigator.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
