@@ -12,41 +12,24 @@
     type = lib.types.submodule {
       options = {
         sessions = lib.mkOption {
-          type = lib.types.listOf (
-            lib.types.enum [
-              "gnome"
-              "hyprland"
-            ]
-          );
+          type = lib.types.listOf (lib.types.enum [ "gnome" ]);
           description = ''
-            Desktop sessions to install. Listing more than one is supported:
-            the login manager offers each of them, so a new session can be
-            tried without giving up the old one.
+            Desktop sessions to install. New sessions can be added here once
+            their own aspect exists.
           '';
-          example = [
-            "hyprland"
-            "gnome"
-          ];
+          example = [ "gnome" ];
         };
 
         displayManager = lib.mkOption {
-          type = lib.types.enum [
-            "gdm"
-            "noctalia-greeter"
-          ];
-          description = ''
-            Login manager. `noctalia-greeter` runs on greetd.
-          '';
+          type = lib.types.enum [ "gdm" ];
+          description = "Login manager.";
         };
       };
     };
   };
 
   config.my.desktop = {
-    sessions = [
-      "gnome"
-      "hyprland"
-    ];
+    sessions = [ "gnome" ];
     displayManager = "gdm";
   };
 }

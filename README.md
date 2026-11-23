@@ -44,19 +44,14 @@ a feature, add a file. Home Manager modules are collected in
 
 ```nix
 my.desktop = {
-  sessions = [ "gnome" "hyprland" ];  # any subset; the login screen lists them
-  displayManager = "gdm";             # or "noctalia-greeter" (greetd)
+  sessions = [ "gnome" ];  # add more sessions here as they are added
+  displayManager = "gdm";
 };
 ```
 
-- **GNOME** — Yaru themed, fixed workspaces, Ghostty.
-- **Hyprland** — dwindle layout, Noctalia shell (bar, launcher, notifications,
-  lock screen, clipboard), Monstar terminal. Its config is generated as
-  `~/.config/hypr/hyprland.lua`.
-- Terminals are chosen per session through `xdg.terminal-exec`, which keys on
-  `$XDG_CURRENT_DESKTOP`: Ghostty under GNOME, Monstar under Hyprland.
-- Dropping `"gnome"` from `sessions` also stops installing Ghostty, the GNOME
-  dconf defaults and the GNOME extensions.
+- **GNOME** — Yaru themed, fixed workspaces, Ghostty. Dropping `"gnome"` from
+  `sessions` also stops installing Ghostty, the GNOME dconf defaults and the
+  GNOME extensions.
 
 ## Usage
 
@@ -73,19 +68,13 @@ nix flake update                                # update inputs
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
   [Desktops](#desktops). GNOME is on Wayland with Yaru theming, PipeWire,
   NetworkManager and CUPS.
-- Monstar is built from source by its flake (Zig + libghostty), so its first
-  build is slow and a version bump recompiles it. It is pinned to a release tag.
-- On remote hosts that you SSH *into*, `TERM=monstar` is unknown until you push
-  the terminfo entry (`infocmp -x monstar | ssh host tic -x -`). Setting
-  `term = xterm-256color` in `~/.config/monstar/config` is the alternative.
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
 - Neovim is managed by Nix. Config changes need a rebuild. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
   `modules/features/app-manager.nix`. Its flake input is pinned to a release tag
   in `flake.nix`; the same module sets the defaults for double-clicking
   AppImages and for `appimg://` install links.
-- Terminals: Ghostty under GNOME, Monstar under Hyprland. tmux uses
-  vim-tmux-navigator.
+- Terminal: Ghostty. tmux uses vim-tmux-navigator.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
 - Tailscale runs as a system service; enroll this device once with

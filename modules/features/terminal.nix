@@ -1,58 +1,34 @@
 {
-  # Terminal emulator selection, driven by the installed sessions:
-  #
-  #   GNOME    -> Ghostty
-  #   Hyprland -> Monstar
-  #
-  # `xdg.terminal-exec` keys are matched against $XDG_CURRENT_DESKTOP, so the
-  # same system default resolves to a different terminal in each session.
+  # Ghostty is the terminal of the GNOME session. `xdg.terminal-exec` also
+  # makes it the default for "open terminal here" in desktop applications.
 
   self,
-  inputs,
   config,
   ...
 }:
 
 let
   ghostty = builtins.elem "gnome" config.my.desktop.sessions;
-  monstar = builtins.elem "hyprland" config.my.desktop.sessions;
 in
 {
   flake.modules.nixos.terminal = { pkgs, lib, ... }: {
     home-manager.sharedModules = [ self.modules.homeManager.terminal ];
 
-    environment.systemPackages =
-      lib.optionals ghostty [
-        pkgs.ghostty
-        # Ghostty uses TERM=xterm-ghostty; its terminfo entry lives in a
-        # separate output so curses apps (vim, less, ...) work.
-        pkgs.ghostty.terminfo
-      ]
-      ++ lib.optionals monstar [
-        # Monstar ships its terminfo entry in the main output; NixOS puts any
-        # package's share/terminfo on TERMINFO_DIRS.
-        inputs.monstar.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
+    environment.systemPackages = lib.optionals ghostty [
+      pkgs.ghostty
+      # Ghostty uses TERM=xterm-ghostty; its terminfo entry lives in a
+      # separate output so curses apps (vim, less, ...) work.
+      pkgs.ghostty.terminfo
+    ];
 
-    # The terminal used by "open terminal here" in desktop apps and by the
-    # Noctalia launcher.
+    # The terminal used by "open terminal here" in desktop apps.
     xdg.terminal-exec = {
       enable = true;
-      settings = {
-        default =
-          lib.optionals monstar [ "dev.rockorager.monstar.desktop" ]
-          ++ lib.optionals ghostty [ "com.mitchellh.ghostty.desktop" ];
-      }
-      // lib.optionalAttrs ghostty {
-        GNOME = [
-          "com.mitchellh.ghostty.desktop"
-        ]
-        ++ lib.optionals monstar [ "dev.rockorager.monstar.desktop" ];
-      };
+      settings.default = lib.optionals ghostty [ "com.mitchellh.ghostty.desktop" ];
     };
   };
 
-  flake.modules.homeManager.terminal = { pkgs, lib, ... }: {
+  flake.modules.homeManager.terminal = { lib, ... }: {
     # Ghostty config, ported from ~/dotfiles/ghostty/.config/ghostty/config.
     programs.ghostty = lib.mkIf ghostty {
       enable = true;
@@ -128,34 +104,10 @@ in
       };
     };
 
-    # Monstar config. Deliberately small: everything Ghostty-specific
-    # (shaders, tabs, splits) has no Monstar equivalent, and `theme` is left
-    # unset so the terminal follows the desktop light/dark preference that
-    # Noctalia publishes.
-    xdg.configFile = lib.mkMerge [
-      (lib.mkIf ghostty {
-        # Ghostty resolves custom-shader paths relative to its config file, so
-        # the shader must live next to ~/.config/ghostty/config.
-        "ghostty/shaders/cursor_smear.glsl".source = ../../apps/ghostty/shaders/cursor_smear.glsl;
-      })
-      (lib.mkIf monstar {
-        "monstar/config".text = ''
-          # Managed by NixOS. Monstar embeds Nerd Font symbols, so the primary
-          # family is enough; fontconfig supplies the language fallbacks.
-
-          font-family = JetBrains Mono
-          font-size = 13
-
-          background-opacity = 0.9
-          window-padding-x = 8
-          window-padding-y = 6
-
-          mouse-scroll-multiplier = precision:1,discrete:3
-          smooth-scrolling = true
-
-          copy-on-select = true
-        '';
-      })
-    ];
+    # Ghostty resolves custom-shader paths relative to its config file, so the
+    # shader must live next to ~/.config/ghostty/config.
+    xdg.configFile = lib.mkIf ghostty {
+      "ghostty/shaders/cursor_smear.glsl".source = ../../apps/ghostty/shaders/cursor_smear.glsl;
+    };
   };
 }

@@ -74,27 +74,6 @@
         "type": "github"
       }
     },
-    "monstar": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794493571,
-        "narHash": "sha256-iLVtBlKK9Xxnk8igr5JlA3zVmuUgaXmn4Vjm0o6+pkY=",
-        "owner": "rockorager",
-        "repo": "monstar",
-        "rev": "12550b1df5fc7aeb47847197a57f8fa8939e73c6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rockorager",
-        "ref": "v1.2.0",
-        "repo": "monstar",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1792773339,
@@ -148,7 +127,6 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "monstar": "monstar",
         "nixpkgs": "nixpkgs",
         "wrapper-modules": "wrapper-modules"
       }
