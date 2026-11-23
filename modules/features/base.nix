@@ -13,11 +13,12 @@
     # Dedupe identical files in the store via hardlinks.
     nix.settings.auto-optimise-store = true;
 
-    # Weekly garbage collection: drop system/root profile generations older
-    # than two weeks along with the store paths they alone reference.
+    # Garbage collection: drop system/root profile generations older than two
+    # weeks along with the store paths they alone reference. Run it in the
+    # small hours rather than whenever the timer happens to fire at login.
     nix.gc = {
       automatic = true;
-      dates = "weekly";
+      dates = "Sun 04:00";
       options = "--delete-older-than 14d";
     };
 

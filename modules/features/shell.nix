@@ -47,7 +47,6 @@ in {
         plug "zsh-users/zsh-autosuggestions"
         plug "zsh-users/zsh-syntax-highlighting" "122dc46"
         plug "zap-zsh/zap-prompt"
-        plug "esc/conda-zsh-completion"
 
         export VI_MODE_ESC_INSERT="jk"
         plug "zap-zsh/vim"
