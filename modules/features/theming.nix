@@ -42,8 +42,8 @@
             font-name = "Ubuntu Sans 11";
             document-font-name = "Ubuntu Sans 11";
             monospace-font-name = "JetBrains Mono 13";
-            # Disable shell/GTK animations for a snappier feel.
-            enable-animations = false;
+            # Enable shell/GTK animations.
+            enable-animations = true;
           };
         };
       }
