@@ -79,6 +79,10 @@ nix flake update                                # update inputs
   `modules/features/app-manager.nix`. Its flake input is pinned to a release tag
   in `flake.nix`; the same module sets the defaults for double-clicking
   AppImages and for `appimg://` install links.
+- AppImages run through `appimage-run` via binfmt_misc, enabled in
+  `modules/features/appimage.nix`. This supplies the FHS libraries that bundled
+  AppImages expect. Files downloaded by hand still need `chmod +x` to run from
+  a terminal; GUI launches work through AppManager's desktop entries.
 - Flatpak is enabled in `modules/features/flatpak.nix`. GNOME's XDG portals
   handle file choosers and permissions; remotes and apps are managed with the
   `flatpak` CLI rather than in Nix. See [First-time setup](#first-time-setup).
