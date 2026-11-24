@@ -67,7 +67,7 @@ in
         cursor-invert-fg-bg = true;
         background-opacity = "0.9";
         window-theme = "ghostty";
-        theme = "Everforest Dark Hard";
+        # No `theme` set: Ghostty uses its built-in default palette.
 
         # Keybindings
         keybind = [
