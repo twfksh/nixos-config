@@ -9,18 +9,19 @@ NixOS configuration for `toufiqspc`, built with
 - `flake.nix`: inputs and flake outputs
 - `system/`: host definition and the hardware scan
 - `modules/identity.nix`: username, full name, email and hostname (edit here only)
-- `modules/settings/desktop.nix`: which desktop sessions to install and which
-  login manager to use (edit here to switch desktops)
+- `modules/settings/desktop.nix`: which desktop sessions to install (edit here
+  to switch desktops); the login manager is COSMIC's greeter
 - `modules/features/`: one file per feature. A file can define the system part
   (`flake.nixosModules.<name>`), the Home Manager part (`flake.homeModules.<name>`), or both.
 - `modules/features/desktop/`: one file per desktop session. `index.nix` composes
   the ones listed in `my.desktop.sessions`; a session file is inert until listed.
-- `apps/`: non-Nix files used by modules: the Neovim config and the Ghostty shader
+- `apps/`: non-Nix files used by modules: the Neovim config, the Ghostty shader
+  and the COSMIC theme
 - `docs/`: reference notes for Zed and Neovim
 
 Every `.nix` file under `modules/` and `system/` is imported automatically. To add
-a feature, add a file. Home Manager modules are collected in
-`modules/features/home-manager.nix`.
+a feature, add a file. Features with a user-level half publish it through
+`home-manager.sharedModules` from their NixOS module.
 
 ## First-time setup
 
@@ -49,14 +50,21 @@ a feature, add a file. Home Manager modules are collected in
 
 ```nix
 my.desktop = {
-  sessions = [ "gnome" ];  # add more sessions here as they are added
-  displayManager = "gdm";
+  sessions = [ "cosmic" ];  # add more sessions here as they are added
 };
 ```
 
-- **GNOME** — Yaru themed, fixed workspaces, Ghostty. Dropping `"gnome"` from
-  `sessions` also stops installing Ghostty, the GNOME dconf defaults and the
-  GNOME extensions.
+- **COSMIC** — System76's Rust desktop. It brings its own XDG portals, app
+  suite, settings daemon, Yaru-dark-inspired theme and greetd-based login
+  manager (`modules/features/display-manager.nix`). Dropping `"cosmic"` from
+  `sessions` removes the whole session; Ghostty stays installed.
+
+The COSMIC theme is a RON file in
+`apps/cosmic/yaru-dark/cosmic-settings.ron`. It is installed to
+`/run/current-system/sw/share/cosmic-themes/yaru-dark/cosmic-settings.ron`;
+dark mode is set declaratively, but the palette is applied once via
+**COSMIC Settings → Desktop → Appearance → Import**. Firefox's libadwaita colors
+are disabled so it follows the COSMIC theme.
 
 ## Usage
 
@@ -71,8 +79,8 @@ nix flake update                                # update inputs
 ## Notes
 
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
-  [Desktops](#desktops). GNOME is on Wayland with Yaru theming, PipeWire,
-  NetworkManager and CUPS.
+  [Desktops](#desktops). COSMIC runs on Wayland with XDG portals, PipeWire,
+  NetworkManager and CUPS; login goes through the COSMIC greeter (greetd).
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
 - Neovim is managed by Nix. Config changes need a rebuild. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
@@ -83,10 +91,11 @@ nix flake update                                # update inputs
   `modules/features/appimage.nix`. This supplies the FHS libraries that bundled
   AppImages expect. Files downloaded by hand still need `chmod +x` to run from
   a terminal; GUI launches work through AppManager's desktop entries.
-- Flatpak is enabled in `modules/features/flatpak.nix`. GNOME's XDG portals
+- Flatpak is enabled in `modules/features/flatpak.nix`. COSMIC's XDG portals
   handle file choosers and permissions; remotes and apps are managed with the
   `flatpak` CLI rather than in Nix. See [First-time setup](#first-time-setup).
-- Terminal: Ghostty. tmux uses vim-tmux-navigator.
+- Terminal: Ghostty is the default for "open terminal here" and for COSMIC
+  launchers; cosmic-term is also installed. tmux uses vim-tmux-navigator.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
 - Tailscale runs as a system service; enroll this device once with

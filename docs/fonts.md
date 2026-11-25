@@ -4,7 +4,7 @@ Fonts are installed and configured in `modules/features/fonts.nix`.
 
 ## Installed
 
-- **Ubuntu Sans**: GNOME UI font.
+- **Ubuntu Sans**: GTK/Yaru UI font.
 - **JetBrains Mono**: terminal and editor monospace.
 - **Maple Mono NF**: alternative editor/terminal font; bundles Nerd Font icons.
 - **Symbols Nerd Font Mono**: icon glyph fallback for JetBrains Mono.
@@ -45,7 +45,7 @@ printf 'বাংলা: ক্ষ জ্ঞ শ্রী সংখ্যা র
 ```
 
 The list should include Noto Sans Bengali and Noto Serif Bengali, and the sample
-text should shape correctly in GNOME apps, Firefox and Ghostty.
+text should shape correctly in GTK apps, Firefox and Ghostty.
 
 ## Adding another script
 

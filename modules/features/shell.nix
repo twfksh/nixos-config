@@ -29,9 +29,9 @@ in {
       initContent = ''
         # Home Manager applies home.sessionPath from hm-session-vars.sh, which is
         # sourced once per login session and returns early whenever
-        # __HM_SESS_VARS_SOURCED is already exported. GDM hands the graphical
-        # session a stale copy of that variable with a PATH that lacks these
-        # directories, so add them here as well. typeset -U path (set above by
+        # __HM_SESS_VARS_SOURCED is already exported. A graphical login may
+        # hand the session a stale copy of that variable with a PATH that lacks
+        # these directories, so add them here as well. typeset -U path (set above by
         # Home Manager) drops duplicates and keeps the first occurrence.
         path=(${lib.concatMapStringsSep " " (dir: "\"${dir}\"") userBinDirs} $path)
 

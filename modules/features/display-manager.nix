@@ -1,18 +1,11 @@
 {
-  # GDM lists every installed Wayland session. It lives here rather than in
-  # `desktop/gnome.nix` so it survives removing the GNOME session.
+  # COSMIC's own login manager. It is greetd-based and lists every installed
+  # Wayland session via `services.displayManager.sessionPackages`, so it also
+  # works if another session is added later.
 
-  self,
-  inputs,
-  config,
   ...
-}:
-
-let
-  inherit (config.my.desktop) displayManager;
-in
-{
-  flake.modules.nixos.displayManager = { lib, ... }: {
-    services.displayManager.gdm.enable = lib.mkIf (displayManager == "gdm") true;
+}: {
+  flake.modules.nixos.displayManager = { ... }: {
+    services.displayManager.cosmic-greeter.enable = true;
   };
 }

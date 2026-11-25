@@ -1,7 +1,6 @@
 {
   # Appearance shared by every session: GTK theme, icons, cursors, fonts and
-  # the sound theme name. GNOME-only settings (Shell, mutter, the dock, window
-  # decorations) live in `desktop/gnome.nix`.
+  # the sound theme name. COSMIC's own theme lives in `desktop/cosmic.nix`.
 
   self,
   inputs,
@@ -12,8 +11,8 @@
   flake.modules.nixos.theming = { pkgs, lib, ... }: {
     # Yaru (Ubuntu's theme) for GTK, icons, cursors and sounds.
     environment.systemPackages = with pkgs; [
-      # yaru-theme ships a "Yaru session" .desktop file, which GDM would list
-      # next to GNOME. Strip it so the login screen only offers real sessions.
+      # yaru-theme ships a "Yaru session" .desktop file, which the greeter
+      # would list next to COSMIC. Strip it so only real sessions are offered.
       (yaru-theme.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           rm -rf "$out/share/wayland-sessions"
@@ -21,7 +20,7 @@
       }))
     ];
 
-    # Cursor for XWayland and other non-GNOME clients.
+    # Cursor for XWayland and other non-COSMIC clients.
     environment.sessionVariables = {
       XCURSOR_THEME = "Yaru";
       XCURSOR_SIZE = "24";

@@ -1,36 +1,33 @@
 {
-  # Ghostty is the terminal of the GNOME session. `xdg.terminal-exec` also
-  # makes it the default for "open terminal here" in desktop applications.
+  # Ghostty is installed for every session and is the default for
+  # "open terminal here" in desktop applications. COSMIC also ships
+  # cosmic-term, so both terminals are available.
 
   self,
-  config,
   ...
 }:
 
-let
-  ghostty = builtins.elem "gnome" config.my.desktop.sessions;
-in
 {
-  flake.modules.nixos.terminal = { pkgs, lib, ... }: {
+  flake.modules.nixos.terminal = { pkgs, ... }: {
     home-manager.sharedModules = [ self.modules.homeManager.terminal ];
 
-    environment.systemPackages = lib.optionals ghostty [
-      pkgs.ghostty
+    environment.systemPackages = with pkgs; [
+      ghostty
       # Ghostty uses TERM=xterm-ghostty; its terminfo entry lives in a
       # separate output so curses apps (vim, less, ...) work.
-      pkgs.ghostty.terminfo
+      ghostty.terminfo
     ];
 
     # The terminal used by "open terminal here" in desktop apps.
     xdg.terminal-exec = {
       enable = true;
-      settings.default = lib.optionals ghostty [ "com.mitchellh.ghostty.desktop" ];
+      settings.default = [ "com.mitchellh.ghostty.desktop" ];
     };
   };
 
-  flake.modules.homeManager.terminal = { lib, ... }: {
+  flake.modules.homeManager.terminal = { ... }: {
     # Ghostty config, ported from ~/dotfiles/ghostty/.config/ghostty/config.
-    programs.ghostty = lib.mkIf ghostty {
+    programs.ghostty = {
       enable = true;
       settings = {
         # Window
@@ -106,7 +103,7 @@ in
 
     # Ghostty resolves custom-shader paths relative to its config file, so the
     # shader must live next to ~/.config/ghostty/config.
-    xdg.configFile = lib.mkIf ghostty {
+    xdg.configFile = {
       "ghostty/shaders/cursor_smear.glsl".source = ../../apps/ghostty/shaders/cursor_smear.glsl;
     };
   };
