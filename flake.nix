@@ -12,6 +12,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # MangoWM, pinned to the upstream 0.19.3 tag. The pinned nixpkgs still has
+    # 0.18.6; `follows` keeps the build on the system nixpkgs, which provides
+    # the wlroots_0_20 it needs.
+    mangowm = {
+      url = "github:mangowm/mango/0.19.3";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     wrapper-modules.url = "github:nix-community/nix-wrapper-modules";
 
     # AppImage installer/manager, pinned to a release tag. `follows` keeps its

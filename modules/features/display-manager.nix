@@ -1,11 +1,12 @@
 {
-  # COSMIC's own login manager. It is greetd-based and lists every installed
-  # Wayland session via `services.displayManager.sessionPackages`, so it also
-  # works if another session is added later.
+  # ly is a small TUI login manager. It lists every installed Wayland session
+  # via `services.displayManager.sessionData`, so it picks up Mango from the
+  # desktop aspect without any extra configuration.
 
   ...
-}: {
+}:
+{
   flake.modules.nixos.displayManager = { ... }: {
-    services.displayManager.cosmic-greeter.enable = true;
+    services.displayManager.ly.enable = true;
   };
 }

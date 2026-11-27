@@ -10,14 +10,14 @@ NixOS configuration for `toufiqspc`, built with
 - `system/`: host definition and the hardware scan
 - `modules/identity.nix`: username, full name, email and hostname (edit here only)
 - `modules/settings/desktop.nix`: which desktop sessions to install (edit here
-  to switch desktops); the login manager is COSMIC's greeter
+  to switch desktops); login goes through ly
 - `modules/features/`: one file per feature. A feature can define the system
   part, the per-user part through Hjem (`hjem.users.<username>`), or both.
 - `modules/features/desktop/`: one file per desktop session. `index.nix` composes
   the ones listed in `my.desktop.sessions`; a session file is inert until listed.
-- `apps/`: non-Nix files used by modules: the Ghostty config and shader, the
-  Neovim config and the COSMIC theme
-- `docs/`: reference notes for Zed and Neovim
+- `apps/`: non-Nix files used by modules: the Mango and Ghostty configs, the
+  SwayNC style, the Neovim config and the Ghostty shader
+- `docs/`: reference notes for Zed, Neovim and screen sharing
 
 Every `.nix` file under `modules/` and `system/` is imported automatically. To add
 a feature, add a file. Features with a user-level half write
@@ -44,11 +44,12 @@ generated in the module.
    ```sh
    sudo nixos-rebuild switch --flake '.#default'
    ```
-5. Open a new terminal. The first start clones zap and its plugins, so it needs
+5. Log in through ly and pick **Mango** as the session.
+6. Open a new terminal. The first start clones zap and its plugins, so it needs
    internet access.
-6. Install the Rust toolchain once: `rustup default stable`.
-7. Open Zed. Its extensions install on first launch.
-8. Add the Flathub remote once with
+7. Install the Rust toolchain once: `rustup default stable`.
+8. Open Zed. Its extensions install on first launch.
+9. Add the Flathub remote once with
    `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`.
    Install apps with `flatpak install flathub <app-id>` and launch them with
    `flatpak run <app-id>`. Flatpak state lives in `/var/lib/flatpak`, outside
@@ -60,21 +61,31 @@ generated in the module.
 
 ```nix
 my.desktop = {
-  sessions = [ "cosmic" ];  # add more sessions here as they are added
+  sessions = [ "mango" ];  # add more sessions here as they are added
 };
 ```
 
-- **COSMIC** — System76's Rust desktop. It brings its own XDG portals, app
-  suite, settings daemon, Yaru-dark-inspired theme and greetd-based login
-  manager (`modules/features/display-manager.nix`). Dropping `"cosmic"` from
-  `sessions` removes the whole session; Ghostty stays installed.
-
-The COSMIC theme is a RON file in
-`apps/cosmic/yaru-dark/cosmic-settings.ron`. It is installed to
-`/run/current-system/sw/share/cosmic-themes/yaru-dark/cosmic-settings.ron`;
-dark mode is set declaratively, but the palette is applied once via
-**COSMIC Settings → Desktop → Appearance → Import**. Firefox's libadwaita colors
-are disabled so it follows the COSMIC theme.
+- **Mango** — a dwl-based tiling Wayland compositor. The session comes from the
+  upstream flake pinned to the `0.19.3` tag (`flake.nix`), because the pinned
+  nixpkgs still packages 0.18.6. Mango sets `XDG_CURRENT_DESKTOP=mango`, imports
+  the session environment into systemd/dbus, and routes screen sharing and
+  screenshots to `xdg-desktop-portal-wlr`.
+- **ly** (`modules/features/display-manager.nix`) lists every installed Wayland
+  session, including Mango.
+- There is no status bar. SwayNC provides notifications and the control center.
+- **Vicinae** is the launcher (`SUPER+Space`): it is also the picker that
+  `xdg-desktop-portal-wlr` uses for screen sharing. Its server runs as a systemd
+  user service; settings are managed in the Vicinae GUI and live in
+  `~/.config/vicinae/settings.json`.
+- The compositor config is the plain file `apps/mango/config.conf`, linked to
+  `~/.config/mango/config.conf`. Edit it, rebuild, then press `SUPER+r` to
+  reload. Keybindings follow Mango's defaults (Alt-centric window management,
+  with `SUPER` for launching and screenshots).
+- Session components (wallpaper, SwayNC, polkit agent, Vicinae) start from
+  systemd user units at `graphical-session.target`; Mango starts that target
+  through its own `mango-session.target`. The wallpaper is set by the `swaybg`
+  unit in `modules/features/desktop/mango.nix` and falls back to a solid
+  Everforest colour if the image is missing.
 
 ## Usage
 
@@ -86,11 +97,18 @@ sudo nixos-rebuild test --flake '.#default'     # apply without making it the bo
 nix flake update                                # update inputs
 ```
 
+## Screen sharing
+
+`xdg-desktop-portal-wlr` handles monitor and window capture for browsers and
+Flatpak apps; Vicinae provides the picker. Google Meet, Jitsi and browser-based
+Discord need no extra setup. See `docs/screen-sharing.md` for the checks and
+known fallbacks.
+
 ## Notes
 
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
-  [Desktops](#desktops). COSMIC runs on Wayland with XDG portals, PipeWire,
-  NetworkManager and CUPS; login goes through the COSMIC greeter (greetd).
+  [Desktops](#desktops). The session runs on Wayland with XDG portals, PipeWire,
+  NetworkManager and CUPS; login goes through ly.
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
 - Neovim is managed by Nix. Config changes need a rebuild. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
@@ -101,11 +119,13 @@ nix flake update                                # update inputs
   `modules/features/appimage.nix`. This supplies the FHS libraries that bundled
   AppImages expect. Files downloaded by hand still need `chmod +x` to run from
   a terminal; GUI launches work through AppManager's desktop entries.
-- Flatpak is enabled in `modules/features/flatpak.nix`. COSMIC's XDG portals
-  handle file choosers and permissions; remotes and apps are managed with the
-  `flatpak` CLI rather than in Nix. See [First-time setup](#first-time-setup).
-- Terminal: Ghostty is the default for "open terminal here" and for COSMIC
-  launchers; cosmic-term is also installed. tmux uses vim-tmux-navigator.
+- Flatpak is enabled in `modules/features/flatpak.nix`. The session's XDG
+  portals handle file choosers and screen sharing; remotes and apps are managed
+  with the `flatpak` CLI rather than in Nix. See
+  [First-time setup](#first-time-setup).
+- Terminal: Ghostty is the default for "open terminal here" and for the Vicinae
+  launcher. The config is `apps/ghostty/config`; tmux uses
+  vim-tmux-navigator.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
 - Tailscale runs as a system service; enroll this device once with

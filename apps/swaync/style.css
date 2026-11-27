@@ -1,0 +1,76 @@
+/* Everforest-dark surfaces, matching the compositor border colours. */
+
+* {
+  font-family: "JetBrains Mono", "Symbols Nerd Font Mono", "Noto Sans Bengali", sans-serif;
+  font-size: 13px;
+}
+
+.notification-row {
+  outline: none;
+}
+
+.notification {
+  background: rgba(45, 53, 59, 0.96);
+  border: 1px solid #3d484d;
+  border-radius: 8px;
+  margin: 6px;
+  padding: 10px;
+  color: #d3c6aa;
+}
+
+.notification-content {
+  background: transparent;
+}
+
+.summary {
+  color: #d3c6aa;
+  font-weight: bold;
+}
+
+.body {
+  color: #d3c6aa;
+}
+
+.time {
+  color: #859289;
+}
+
+.close-button {
+  background: transparent;
+  color: #d3c6aa;
+  border-radius: 4px;
+}
+
+.close-button:hover {
+  background: #3d484d;
+}
+
+.control-center {
+  background: rgba(45, 53, 59, 0.97);
+  border: 1px solid #3d484d;
+  border-radius: 12px;
+  color: #d3c6aa;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.widget-title {
+  color: #d3c6aa;
+  margin: 8px;
+  font-weight: bold;
+}
+
+.widget-title button {
+  background: #3d484d;
+  color: #d3c6aa;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 10px;
+}
+
+.widget-dnd {
+  color: #d3c6aa;
+  margin: 8px;
+}
