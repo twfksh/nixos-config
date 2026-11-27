@@ -1,16 +1,19 @@
 {
   # Ghostty is installed for every session and is the default for
-  # "open terminal here" in desktop applications. COSMIC also ships
-  # cosmic-term, so both terminals are available.
+  # "open terminal here" in desktop applications. Its config is a plain file
+  # under apps/ghostty so it can be edited and hot-reloaded; Ghostty resolves
+  # custom-shader relative to the config file, so the shader is linked next to
+  # it under ~/.config/ghostty.
 
-  self,
+  config,
   ...
 }:
-
+let
+  identity = config.identity;
+in
 {
-  flake.modules.nixos.terminal = { pkgs, ... }: {
-    home-manager.sharedModules = [ self.modules.homeManager.terminal ];
 
+  flake.modules.nixos.terminal = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       ghostty
       # Ghostty uses TERM=xterm-ghostty; its terminfo entry lives in a
@@ -23,88 +26,11 @@
       enable = true;
       settings.default = [ "com.mitchellh.ghostty.desktop" ];
     };
-  };
 
-  flake.modules.homeManager.terminal = { ... }: {
-    # Ghostty config, ported from ~/dotfiles/ghostty/.config/ghostty/config.
-    programs.ghostty = {
-      enable = true;
-      settings = {
-        # Window
-        gtk-single-instance = true;
-        gtk-titlebar-style = "tabs";
-        window-subtitle = "working-directory";
-        window-padding-balance = true;
-        window-width = 100;
-        window-height = 28;
-
-        # Only the cursor smear shader is used; the other shaders in the
-        # dotfiles are intentionally not ported.
-        custom-shader = "./shaders/cursor_smear.glsl";
-
-        # Fonts. The dotfiles use "JetBrainsMono Nerd Font" and "Maple NF",
-        # which are not installed here; JetBrains Mono (with Symbols Nerd Font
-        # Mono for icons and Noto Sans Bengali for Bengali text) and Maple Mono
-        # NF are the installed equivalents.
-        font-family = [
-          "JetBrains Mono"
-          "Symbols Nerd Font Mono"
-          "Noto Sans Bengali"
-        ];
-        font-family-bold = "JetBrains Mono";
-        font-family-italic = "Maple Mono NF";
-        font-family-bold-italic = "Maple Mono NF";
-        font-size = 13;
-        adjust-underline-position = 4;
-
-        # Mouse
-        mouse-hide-while-typing = true;
-
-        # Cursor and colors
-        cursor-invert-fg-bg = true;
-        background-opacity = "0.9";
-        window-theme = "ghostty";
-        # No `theme` set: Ghostty uses its built-in default palette.
-
-        # Keybindings
-        keybind = [
-          "clear"
-          "alt+t=new_tab"
-          "alt+shift+enter=new_split:auto"
-
-          "alt+h=previous_tab"
-          "alt+l=next_tab"
-
-          "alt+shift+h=goto_split:left"
-          "alt+shift+j=goto_split:bottom"
-          "alt+shift+k=goto_split:top"
-          "alt+shift+l=goto_split:right"
-
-          "alt+shift+comma=move_tab:-1"
-          "alt+shift+period=move_tab:1"
-
-          "ctrl+shift+c=copy_to_clipboard"
-          "ctrl+shift+v=paste_from_clipboard"
-
-          "super+shift+i=inspector:toggle"
-          "super+shift+r=reload_config"
-          "super+shift+s=write_screen_file:open"
-          "alt+shift+w=close_surface"
-
-          "ctrl+shift+p=toggle_command_palette"
-        ];
-
-        # Other
-        copy-on-select = true;
-        selection-clear-on-copy = true;
-        shell-integration-features = "cursor,sudo,no-title";
-      };
-    };
-
-    # Ghostty resolves custom-shader paths relative to its config file, so the
-    # shader must live next to ~/.config/ghostty/config.
-    xdg.configFile = {
+    hjem.users.${identity.username}.xdg.config.files = {
+      "ghostty/config".source = ../../apps/ghostty/config;
       "ghostty/shaders/cursor_smear.glsl".source = ../../apps/ghostty/shaders/cursor_smear.glsl;
     };
   };
+
 }

@@ -1,13 +1,15 @@
 {
   # The COSMIC session. It is installed only while "cosmic" is listed in
-  # `my.desktop.sessions`; the Home Manager half carries the declarative
-  # COSMIC theme defaults.
+  # `my.desktop.sessions`.
 
-  self,
+  config,
   ...
 }:
-
+let
+  identity = config.identity;
+in
 {
+
   flake.modules.nixos.desktop-cosmic = { pkgs, ... }: {
     services.desktopManager.cosmic.enable = true;
 
@@ -25,13 +27,11 @@
       "widget.gtk.libadwaita-colors.enabled" = false;
     };
 
-    home-manager.sharedModules = [ self.modules.homeManager.desktopCosmic ];
-  };
-
-  flake.modules.homeManager.desktopCosmic = { ... }: {
     # COSMIC settings are per-key RON files under ~/.config/cosmic. Dark mode
     # is applied here; the palette itself is imported once from Settings
     # (see README).
-    xdg.configFile."cosmic/com.system76.CosmicTheme.Mode/v1/is_dark".text = "true\n";
+    hjem.users.${identity.username}.xdg.config.files."cosmic/com.system76.CosmicTheme.Mode/v1/is_dark".text =
+      "true\n";
   };
+
 }

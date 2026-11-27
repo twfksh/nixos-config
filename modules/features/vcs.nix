@@ -1,42 +1,42 @@
-{ self, inputs, config, ... }:
+{ config, ... }:
 let
   identity = config.identity;
 in
 {
 
-  flake.modules.nixos.vcs = {
-    home-manager.sharedModules = [ self.modules.homeManager.vcs ];
-  };
+  flake.modules.nixos.vcs = { pkgs, lib, ... }: {
+    hjem.users.${identity.username} = {
+      packages = [
+        pkgs.lazygit
+        pkgs.jujutsu
+      ];
 
-  flake.modules.homeManager.vcs = { pkgs, ... }: {
-    programs.git = {
-      enable = true;
-      settings = {
-        user = {
-          name = identity.fullName;
-          email = identity.email;
+      xdg.config.files = {
+        "git/config".text = lib.generators.toGitINI {
+          user = {
+            name = identity.fullName;
+            email = identity.email;
+          };
+          "credential \"https://github.com\"".helper = [
+            ""
+            "!${pkgs.gh}/bin/gh auth git-credential"
+          ];
+          "credential \"https://gist.github.com\"".helper = [
+            ""
+            "!${pkgs.gh}/bin/gh auth git-credential"
+          ];
         };
-        "credential \"https://github.com\"".helper = [
-          ""
-          "!${pkgs.gh}/bin/gh auth git-credential"
-        ];
-        "credential \"https://gist.github.com\"".helper = [
-          ""
-          "!${pkgs.gh}/bin/gh auth git-credential"
-        ];
-      };
-    };
 
-    programs.lazygit = {
-      enable = true;
-      settings.gui.border = "single";
-    };
+        "jj/config.toml".text = ''
+          [user]
+          name = "${identity.fullName}"
+          email = "${identity.email}"
+        '';
 
-    programs.jujutsu = {
-      enable = true;
-      settings.user = {
-        name = identity.fullName;
-        email = identity.email;
+        "lazygit/config.yml".text = ''
+          gui:
+            border: single
+        '';
       };
     };
   };

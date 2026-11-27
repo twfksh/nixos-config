@@ -1,27 +1,50 @@
-{ self, inputs, ... }: {
+{
+  # Ported from ~/dotfiles/tmux/.tmux.conf. TPM is replaced by the nixpkgs
+  # plugins, and the grey theme is dropped in favour of the terminal's own
+  # surface colours.
 
-  flake.modules.nixos.tmux = {
-    home-manager.sharedModules = [ self.modules.homeManager.tmux ];
-  };
+  config,
+  ...
+}:
+let
+  identity = config.identity;
+in
+{
 
-  # Ported from ~/dotfiles/tmux/.tmux.conf. TPM is replaced by Home Manager's
-  # plugin support, and the grey theme is dropped in favour of the terminal's
-  # own surface colours.
-  flake.modules.homeManager.tmux = { pkgs, ... }: {
-    programs.tmux = {
-      enable = true;
-      mouse = true;
-      baseIndex = 1;
-      prefix = "C-Space";
-      sensibleOnTop = true;
+  flake.modules.nixos.tmux = { pkgs, ... }: {
+    hjem.users.${identity.username} = {
+      packages = [ pkgs.tmux ];
 
-      # tmux 3.8 defaults to tmux-256color; Home Manager would otherwise select
-      # "screen".
-      terminal = "tmux-256color";
+      xdg.config.files."tmux/tmux.conf".text = ''
+        # ============================================= #
+        # Start with defaults from the Sensible plugin  #
+        # --------------------------------------------- #
+        run-shell ${pkgs.tmuxPlugins.sensible.rtp}
+        # ============================================= #
 
-      plugins = [ pkgs.tmuxPlugins.vim-tmux-navigator ];
+        set  -g default-terminal "tmux-256color"
+        set  -g base-index      1
+        setw -g pane-base-index 1
 
-      extraConfig = ''
+        set -g status-keys emacs
+        set -g mode-keys   emacs
+
+        # rebind main key: C-Space
+        unbind C-b
+        set -g prefix C-Space
+        bind -N "Send the prefix key through to the application" \
+          C-Space send-prefix
+
+        set  -g mouse             on
+        set  -g focus-events      off
+        setw -g aggressive-resize off
+        setw -g clock-mode-style  12
+        set  -s escape-time       10
+        set  -g history-limit     2000
+
+        # tmuxplugin-vim-tmux-navigator
+        run-shell ${pkgs.tmuxPlugins.vim-tmux-navigator.rtp}
+
         # Terminal capabilities: keep the dotfiles' xterm-256color override and
         # enable truecolor for Ghostty's terminfo, which does not advertise Tc.
         set-option -ga terminal-overrides ",xterm-256color:Tc"

@@ -1,6 +1,6 @@
 # Zed
 
-Configured in `modules/features/zed.nix` through Home Manager. Installed from
+Configured in `modules/features/zed.nix` with Hjem. Installed from
 nixpkgs, not `zed.dev/install.sh`, whose binary can't find glib/gio/alsa on NixOS.
 The CLI is `zeditor`.
 

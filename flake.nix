@@ -5,10 +5,10 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
 
-    # Per-user configuration (currently the Ghostty terminal). Inputs follow
-    # the system nixpkgs so packages and options stay in lockstep.
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    # Per-user files and packages. The users aspect imports Hjem's NixOS
+    # module; feature aspects write hjem.users.<username>.* directly.
+    hjem = {
+      url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

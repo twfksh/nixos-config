@@ -1,18 +1,20 @@
 # Neovim
 
-Installed and configured in `modules/features/nvim.nix` through Home Manager.
+Installed and configured in `modules/features/nvim.nix` with Hjem.
 The Lua config lives in `apps/nvim/`.
 
 ## How it's wired
 
-- `init.lua` is passed to Home Manager, which writes it to `~/.config/nvim/init.lua`.
-- `lua/` and `after/` are linked into `~/.config/nvim/`.
+- `init.lua`, `lua/` and `after/` are linked into `~/.config/nvim/`.
+- The wrapper built in `modules/features/nvim.nix` prepends the nixpkgs plugins
+  to Neovim's packpath, so `$MYVIMRC` is the real config path and
+  `init.lua` can call `packloadall`.
 - `~/.config/nvim/{init.lua,lua,after}` are read-only store symlinks. Anything that
   writes into the config dir (e.g. colorscheme syntax caches) must be pointed
   elsewhere or disabled — see `everforest_better_performance` in `init.lua`.
-- Plugins come from nixpkgs (`programs.neovim.plugins`). There is no plugin manager.
-- Language servers and tools are on `PATH` through `programs.neovim.extraPackages`.
-  Mason is not used.
+- Plugins come from nixpkgs. There is no plugin manager.
+- Language servers and tools are on the system `PATH` through
+  `modules/features/devel.nix`. Mason is not used.
 - Changes need a rebuild: `sudo nixos-rebuild switch --flake '.#default'`.
 
 `init.lua` starts with `vim.cmd("packloadall")`. Plugins are loaded after `init.lua`

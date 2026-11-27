@@ -1,11 +1,13 @@
-{ self, inputs, ... }: {
+{ config, ... }:
+let
+  identity = config.identity;
+in
+{
 
   flake.modules.nixos.devel = { pkgs, ... }: {
-    home-manager.sharedModules = [ self.modules.homeManager.devel ];
-
     # Installed system-wide so every editor and shell finds them on PATH.
     environment.systemPackages = with pkgs; [
-      # Editors. Zed is owned by the zed Home Manager aspect; VS Code's binary
+      # Editors. Zed is owned by the zed aspect; VS Code's binary
       # is here because the codelldb wrapper below uses its bundled adapter.
       vscode
 
@@ -62,20 +64,21 @@
       # Database
       dbeaver-bin
     ];
-  };
 
-  # Development environment tooling installed in the user profile.
-  flake.modules.homeManager.devel = { pkgs, ... }: {
-    home.packages = with pkgs; [
-      devenv
-    ];
+    # Development environment tooling installed in the user profile.
+    hjem.users.${identity.username} = {
+      packages = with pkgs; [
+        devenv
+        direnv
+        nix-direnv
+      ];
 
-    # devenv generates direnv-managed shells; nix-direnv caches the Garbage
-    # Collector roots those shells build.
-    programs.direnv = {
-      enable = true;
-      enableZshIntegration = true;
-      nix-direnv.enable = true;
+      # devenv generates direnv-managed shells; nix-direnv caches the Garbage
+      # Collector roots those shells build. direnv sources every file in
+      # ~/.config/direnv/lib.
+      xdg.config.files."direnv/lib/nix-direnv.sh".text = ''
+        source ${pkgs.nix-direnv}/share/nix-direnv/direnvrc
+      '';
     };
   };
 

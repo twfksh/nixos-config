@@ -11,17 +11,27 @@ NixOS configuration for `toufiqspc`, built with
 - `modules/identity.nix`: username, full name, email and hostname (edit here only)
 - `modules/settings/desktop.nix`: which desktop sessions to install (edit here
   to switch desktops); the login manager is COSMIC's greeter
-- `modules/features/`: one file per feature. A file can define the system part
-  (`flake.nixosModules.<name>`), the Home Manager part (`flake.homeModules.<name>`), or both.
+- `modules/features/`: one file per feature. A feature can define the system
+  part, the per-user part through Hjem (`hjem.users.<username>`), or both.
 - `modules/features/desktop/`: one file per desktop session. `index.nix` composes
   the ones listed in `my.desktop.sessions`; a session file is inert until listed.
-- `apps/`: non-Nix files used by modules: the Neovim config, the Ghostty shader
-  and the COSMIC theme
+- `apps/`: non-Nix files used by modules: the Ghostty config and shader, the
+  Neovim config and the COSMIC theme
 - `docs/`: reference notes for Zed and Neovim
 
 Every `.nix` file under `modules/` and `system/` is imported automatically. To add
-a feature, add a file. Features with a user-level half publish it through
-`home-manager.sharedModules` from their NixOS module.
+a feature, add a file. Features with a user-level half write
+`hjem.users.<username>` from their NixOS module; there is no separate
+home-module registry.
+
+## User files and packages (Hjem)
+
+Per-user files and packages are declared with Hjem directly from the feature
+modules (`hjem.users.<username>`). Hjem runs during `nixos-rebuild switch`,
+links files from the store into `$HOME`, and installs packages through
+`/etc/profiles/per-user/<username>`. Hjem is not Home Manager: there are no
+`programs.*` options, so a config is either a plain file under `apps/` or
+generated in the module.
 
 ## First-time setup
 
@@ -106,4 +116,4 @@ nix flake update                                # update inputs
 - Timezone is `Asia/Dhaka`.
 - Bengali and broad Unicode coverage come from Noto plus Unifont; see
   `docs/fonts.md`.
-- `system.stateVersion` and `home.stateVersion` mark the install date. Do not change them when updating.
+- `system.stateVersion` marks the install date. Do not change it when updating.
