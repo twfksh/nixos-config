@@ -71,6 +71,8 @@ in
         devenv
         direnv
         nix-direnv
+        just
+        pnpm
       ];
 
       # devenv generates direnv-managed shells; nix-direnv caches the Garbage

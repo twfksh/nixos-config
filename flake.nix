@@ -20,8 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    wrapper-modules.url = "github:nix-community/nix-wrapper-modules";
-
     # AppImage installer/manager, pinned to a release tag. `follows` keeps its
     # GTK/libadwaita build on the same nixpkgs as the rest of the system.
     app-manager = {

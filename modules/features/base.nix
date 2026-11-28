@@ -19,8 +19,14 @@
     nix.gc = {
       automatic = true;
       dates = "Sun 04:00";
-      options = "--delete-older-than 14d";
+      # Keep the current generation plus two for rollback. The old
+      # --delete-older-than 14d policy kept roughly two weeks of daily
+      # rebuilds (29 generations) in the store.
+      options = "--delete-generations +3";
     };
+
+    # Weekly hardlink dedupe of identical files across store paths.
+    nix.optimise.automatic = true;
 
     # Run unpatched dynamic binaries.
     programs.nix-ld.enable = true;
