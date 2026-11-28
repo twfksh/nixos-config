@@ -1,0 +1,46 @@
+# Noctalia v5 for MangoWM. The shell owns the bar, launcher, notifications,
+# wallpaper, lock screen, screenshots, OSDs and session menu; SwayNC, Waybar,
+# Ashell, swaybg, wlogout and the separate polkit agent are gone.
+#
+# The full default reference is in the Noctalia repository's example.toml.
+# Only non-default choices are listed here.
+
+[shell]
+font_family  = "Inter"
+polkit_agent = true
+
+# Copy wallpaper, palette and monitor layout to the Noctalia Greeter.
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+
+[wallpaper]
+enabled   = true
+directory = "~/Pictures"
+fill_mode = "crop"
+
+[wallpaper.default]
+path = "~/Pictures/wallhaven-3q6m6y_3840x2160.png"
+
+[theme]
+mode   = "dark"
+source = "wallpaper"
+
+[bar.main]
+position  = "top"
+layer     = "top"
+thickness = 34
+start     = [ "launcher", "wallpaper", "workspaces" ]
+center    = [ "clock" ]
+# `end` keeps Noctalia's default widget set: media, tray, notifications,
+# clipboard, network, bluetooth, volume, brightness, battery, control center
+# and the session menu.
+
+[notification]
+enable_daemon = true
+
+[lockscreen]
+enabled             = true
+lock_before_suspend = true

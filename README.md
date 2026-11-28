@@ -10,13 +10,13 @@ NixOS configuration for `toufiqspc`, built with
 - `system/`: host definition and the hardware scan
 - `modules/identity.nix`: username, full name, email and hostname (edit here only)
 - `modules/settings/desktop.nix`: which desktop sessions to install (edit here
-  to switch desktops); login goes through ly
+  to switch desktops); login goes through Noctalia Greeter
 - `modules/features/`: one file per feature. A feature can define the system
   part, the per-user part through Hjem (`hjem.users.<username>`), or both.
 - `modules/features/desktop/`: one file per desktop session. `index.nix` composes
   the ones listed in `my.desktop.sessions`; a session file is inert until listed.
 - `apps/`: non-Nix files used by modules: the Mango and Ghostty configs, the
-  SwayNC style, the Neovim config and the Ghostty shader
+  Noctalia shell config, the Neovim config and the Ghostty shader
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
 Every `.nix` file under `modules/` and `system/` is imported automatically. To add
@@ -44,7 +44,7 @@ generated in the module.
    ```sh
    sudo nixos-rebuild switch --flake '.#default'
    ```
-5. Log in through ly and pick **Mango** as the session.
+5. Log in through Noctalia Greeter and pick **Mango** as the session.
 6. Open a new terminal. The first start clones zap and its plugins, so it needs
    internet access.
 7. Install the Rust toolchain once: `rustup default stable`.
@@ -70,22 +70,24 @@ my.desktop = {
   nixpkgs still packages 0.18.6. Mango sets `XDG_CURRENT_DESKTOP=mango`, imports
   the session environment into systemd/dbus, and routes screen sharing and
   screenshots to `xdg-desktop-portal-wlr`.
-- **ly** (`modules/features/display-manager.nix`) lists every installed Wayland
-  session, including Mango.
-- There is no status bar. SwayNC provides notifications and the control center.
-- **Vicinae** is the launcher (`SUPER+Space`): it is also the picker that
-  `xdg-desktop-portal-wlr` uses for screen sharing. Its server runs as a systemd
-  user service; settings are managed in the Vicinae GUI and live in
-  `~/.config/vicinae/settings.json`.
+- **Noctalia Greeter** (`modules/features/display-manager.nix`) runs on greetd
+  and lists every installed Wayland session, including Mango. It can sync the
+  desktop wallpaper, palette, font and monitor layout from Noctalia.
+- **Noctalia** (`apps/noctalia/config.toml`) is the whole shell layer: bar,
+  launcher, notifications, wallpaper, lock screen, screenshots, OSDs, clipboard
+  and the power/session menu. It runs as a `Type=notify` systemd user service
+  ordered after `mango-session.target`, uses the native Mango backend for
+  workspaces, and registers the polkit authentication agent.
 - The compositor config is the plain file `apps/mango/config.conf`, linked to
   `~/.config/mango/config.conf`. Edit it, rebuild, then press `SUPER+r` to
-  reload. Keybindings follow Mango's defaults (Alt-centric window management,
-  with `SUPER` for launching and screenshots).
-- Session components (wallpaper, SwayNC, polkit agent, Vicinae) start from
-  systemd user units at `graphical-session.target`; Mango starts that target
-  through its own `mango-session.target`. The wallpaper is set by the `swaybg`
-  unit in `modules/features/desktop/mango.nix` and falls back to a solid
-  Everforest colour if the image is missing.
+  reload. Keybindings follow Mango's defaults (Alt-centric window management),
+  with `SUPER` for launching, locking and screenshots. `Alt+Tab` opens jump
+  mode, which labels every visible window with a letter; press the letter to
+  focus that window and `Escape` to cancel.
+- Session components (Noctalia, the polkit agent it hosts, greetd) start from
+  systemd user units around `mango-session.target`, after Mango has imported
+  the Wayland environment. Wallpaper, notifications and the lock screen are
+  owned by Noctalia; Mango's `root_color` remains the fallback behind it.
 
 ## Usage
 
@@ -100,15 +102,15 @@ nix flake update                                # update inputs
 ## Screen sharing
 
 `xdg-desktop-portal-wlr` handles monitor and window capture for browsers and
-Flatpak apps; Vicinae provides the picker. Google Meet, Jitsi and browser-based
-Discord need no extra setup. See `docs/screen-sharing.md` for the checks and
-known fallbacks.
+Flatpak apps; `noctalia dmenu` provides the picker. Google Meet, Jitsi and
+browser-based Discord need no extra setup. See `docs/screen-sharing.md` for the
+checks and known fallbacks.
 
 ## Notes
 
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
   [Desktops](#desktops). The session runs on Wayland with XDG portals, PipeWire,
-  NetworkManager and CUPS; login goes through ly.
+  NetworkManager and CUPS; login goes through Noctalia Greeter.
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
 - Neovim is managed by Nix. Config changes need a rebuild. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
@@ -123,7 +125,7 @@ known fallbacks.
   portals handle file choosers and screen sharing; remotes and apps are managed
   with the `flatpak` CLI rather than in Nix. See
   [First-time setup](#first-time-setup).
-- Terminal: Ghostty is the default for "open terminal here" and for the Vicinae
+- Terminal: Ghostty is the default for "open terminal here" and for the Noctalia
   launcher. The config is `apps/ghostty/config`; tmux uses
   vim-tmux-navigator.
 - Git and Jujutsu share the identity from `modules/identity.nix`.

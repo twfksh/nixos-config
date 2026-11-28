@@ -1,15 +1,16 @@
 { ... }: {
 
   flake.modules.nixos.fonts = { pkgs, ... }: {
-    # UI font: Ubuntu Sans. Monospace: JetBrains Mono. Maple Mono NF is
-    # available for editors/terminals, and Symbols Nerd Font Mono supplies icon
-    # glyphs that JetBrains Mono lacks.
+    # UI font: Ubuntu Sans. Noctalia shell: Inter. Monospace: JetBrains Mono.
+    # Maple Mono NF is available for editors/terminals, and Symbols Nerd Font
+    # Mono supplies icon glyphs that JetBrains Mono lacks.
     #
     # Noto covers Bengali (Noto Sans/Serif Bengali) and the other non-CJK
     # scripts. CJK and emoji are separate packages. Unifont is the last-resort
     # fallback for anything Noto misses.
     fonts.packages = with pkgs; [
       ubuntu-sans
+      inter
       jetbrains-mono
       maple-mono.NF
       nerd-fonts.symbols-only

@@ -11,9 +11,9 @@
   flake.modules.nixos.theming = { pkgs, lib, ... }: {
     # Yaru (Ubuntu's theme) for GTK, icons, cursors and sounds.
     environment.systemPackages = with pkgs; [
-      # yaru-theme ships a "Yaru session" .desktop file, which ly would
-      # otherwise list next to Mango. Strip it so only real sessions are
-      # offered.
+      # yaru-theme ships a "Yaru session" .desktop file, which the
+      # display manager would otherwise list next to Mango. Strip it so only
+      # real sessions are offered.
       (yaru-theme.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           rm -rf "$out/share/wayland-sessions"

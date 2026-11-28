@@ -1,12 +1,46 @@
 {
-  # ly is a small TUI login manager. It lists every installed Wayland session
-  # via `services.displayManager.sessionData`, so it picks up Mango from the
-  # desktop aspect without any extra configuration.
+  # Noctalia Greeter on greetd replaces ly. greetd takes over the
+  # display-manager alias, lists the Mango Wayland session from
+  # `services.displayManager.sessionData`, and Noctalia can sync the desktop
+  # wallpaper, palette and layout to the login screen.
+  #
+  # Keep a TTY open for the first switch: switching display managers can stop
+  # the graphical login immediately.
 
+  config,
   ...
 }:
+let
+  identity = config.identity;
+in
 {
-  flake.modules.nixos.displayManager = { ... }: {
-    services.displayManager.ly.enable = true;
+  flake.modules.nixos.displayManager = { pkgs, config, ... }: {
+    services.displayManager.noctalia-greeter = {
+      enable = true;
+
+      # Match the desktop cursor/theme installed by modules/features/theming.nix.
+      cursorTheme = {
+        package = pkgs.yaru-theme;
+        name = "Yaru";
+      };
+
+      # The constrained appearance sync runs through pkexec. Allowing the
+      # login user here avoids an admin prompt every time Noctalia's
+      # greeter_sync auto-sync fires.
+      passwordlessSyncUsers = [ identity.username ];
+
+      settings = {
+        session.default = "Mango";
+        user.default = identity.username;
+        keyboard.layout = "us";
+        clock.enabled = true;
+      };
+    };
+
+    # The nixpkgs greeter module (unlike the upstream project module) does not
+    # export the session-desktop directory. Without this, greetd's greeter
+    # cannot discover Mango in /run/current-system/sw/share.
+    systemd.services.greetd.environment.XDG_DATA_DIRS =
+      "${config.services.displayManager.sessionData.desktops}/share:/run/current-system/sw/share";
   };
 }

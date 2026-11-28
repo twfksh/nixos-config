@@ -27,6 +27,12 @@ in
     # profile (/etc/profiles/per-user/<username>).
     hjem.users.${identity.username} = {
       enable = true;
+
+      # The migration from Home Manager left symlinks Hjem did not create
+      # (pointing at home-manager-files), and Zed rewrites settings.json at
+      # runtime. Without clobber, activation aborts and no files are linked,
+      # which leaves Mango without ~/.config/mango/config.conf.
+      clobberFiles = true;
     };
   };
 
