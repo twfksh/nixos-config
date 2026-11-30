@@ -49,8 +49,8 @@ in
 
       settings = {
         theme = "macOS Classic Dark";
-        buffer_font_family = "JetBrains Mono";
-        terminal.font_family = "JetBrains Mono";
+        buffer_font_family = "JetBrainsMono Nerd Font";
+        terminal.font_family = "JetBrainsMono Nerd Font";
 
         # Format only the languages explicitly configured below.
         format_on_save = "off";

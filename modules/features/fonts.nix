@@ -1,20 +1,43 @@
 { ... }: {
 
   flake.modules.nixos.fonts = { pkgs, ... }: {
-    # UI font: Ubuntu Sans. Noctalia shell: Inter. Monospace: JetBrains Mono.
-    # Maple Mono NF is available for editors/terminals, and Symbols Nerd Font
-    # Mono supplies icon glyphs that JetBrains Mono lacks.
+    # UI font: Ubuntu Sans. Noctalia shell: Inter. Monospace prefers
+    # JetBrainsMono Nerd Font, with plain JetBrains Mono, Maple Mono NF and
+    # Symbols Nerd Font Mono also available (the latter supplies icon glyphs
+    # that the plain font lacks).
     #
     # Noto covers Bengali (Noto Sans/Serif Bengali) and the other non-CJK
     # scripts. CJK and emoji are separate packages. Unifont is the last-resort
     # fallback for anything Noto misses.
     fonts.packages = with pkgs; [
+      # UI / shell / monospace
       ubuntu-sans
       inter
       jetbrains-mono
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.ubuntu
       maple-mono.NF
       nerd-fonts.symbols-only
 
+      # Programming and icon fonts
+      dejavu_fonts
+      font-awesome
+      hackgen-nf-font
+      ibm-plex
+      material-icons
+      minecraftia
+      nerd-fonts.im-writing
+      nerd-fonts.blex-mono
+      nerd-fonts.iosevka-term
+      nerd-fonts.lilex
+      nerd-fonts.fira-mono
+      nerd-fonts.fira-code
+      roboto
+      roboto-mono
+      symbola
+      terminus_font
+
+      # Script, CJK, emoji, and fallback coverage
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
@@ -35,6 +58,7 @@
           "Noto Serif Bengali"
         ];
         monospace = [
+          "JetBrainsMono Nerd Font"
           "JetBrains Mono"
           "Noto Sans Mono"
           "Noto Sans Bengali"
@@ -63,6 +87,12 @@
         </match>
         <match target="pattern">
           <test qual="any" name="family"><string>JetBrains Mono</string></test>
+          <edit name="family" mode="append" binding="strong">
+            <string>Noto Sans Bengali</string>
+          </edit>
+        </match>
+        <match target="pattern">
+          <test qual="any" name="family"><string>JetBrainsMono Nerd Font</string></test>
           <edit name="family" mode="append" binding="strong">
             <string>Noto Sans Bengali</string>
           </edit>
