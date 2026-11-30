@@ -69,11 +69,6 @@ in
         fi
       }
 
-      # Ghostty's shell integration.
-      if [[ -r "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration ]]; then
-        source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
-      fi
-
       eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
     '';
   };

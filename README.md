@@ -15,12 +15,13 @@ NixOS configuration for `toufiqspc`, built with
   part, the per-user part through Hjem (`hjem.users.<username>`), or both.
 - `modules/features/desktop/`: one file per desktop session. `index.nix` composes
   the ones listed in `my.desktop.sessions`; a session file is inert until listed.
-- `apps/`: non-Nix files used by modules: the Mango and Ghostty configs, the
-  Noctalia shell config, the Neovim config and the Ghostty shader
+- `apps/`: non-Nix files used by modules: the Mango and Monstar configs, the
+  Noctalia shell config and the Neovim config
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
-Every `.nix` file under `modules/` and `system/` is imported automatically. To add
-a feature, add a file. Features with a user-level half write
+Every `.nix` file under `modules/` and `system/` is imported automatically as a
+top-level module; a feature then has to be added to the host's `imports` list in
+`system/configuration.nix` to take effect. Features with a user-level half write
 `hjem.users.<username>` from their NixOS module; there is no separate
 home-module registry.
 
@@ -72,7 +73,10 @@ my.desktop = {
   screenshots to `xdg-desktop-portal-wlr`.
 - **Noctalia Greeter** (`modules/features/display-manager.nix`) runs on greetd
   and lists every installed Wayland session, including Mango. It can sync the
-  desktop wallpaper, palette, font and monitor layout from Noctalia.
+  desktop wallpaper, palette, font and monitor layout from Noctalia; the greeter
+  is pinned to the `Synced` scheme and dark mode so it actually uses that
+  palette, and its brand logo is hidden. Run **Settings → Security → Noctalia
+  Greeter → Sync Now** and log out to refresh a stale login screen.
 - **Noctalia** (`apps/noctalia/config.toml`) is the whole shell layer: bar,
   launcher, notifications, wallpaper, lock screen, screenshots, OSDs, clipboard
   and the power/session menu. It runs as a `Type=notify` systemd user service
@@ -80,14 +84,21 @@ my.desktop = {
   workspaces, and registers the polkit authentication agent.
 - The compositor config is the plain file `apps/mango/config.conf`, linked to
   `~/.config/mango/config.conf`. Edit it, rebuild, then press `SUPER+r` to
-  reload. Keybindings follow Mango's defaults (Alt-centric window management),
-  with `SUPER` for launching, locking and screenshots. `Alt+Tab` opens jump
-  mode, which labels every visible window with a letter; press the letter to
-  focus that window and `Escape` to cancel.
+  reload. Keybindings are Super-centric (Omarchy-style) and leave `CTRL`
+  entirely to applications: `SUPER` launches apps, moves focus (`SUPER` +
+  arrows) and windows (`SUPER+SHIFT` + arrows), and handles screenshots and
+  locking. `ALT,1`–`9` switches tags and `ALT+SHIFT,1`–`9` moves the focused
+  window to a tag. `Alt+Tab` opens jump mode, which labels every visible
+  window with a letter; press the letter to focus that window and `Escape` to
+  cancel. New tags start in the dwindle layout; `SUPER+n` cycles layouts.
 - Session components (Noctalia, the polkit agent it hosts, greetd) start from
   systemd user units around `mango-session.target`, after Mango has imported
   the Wayland environment. Wallpaper, notifications and the lock screen are
   owned by Noctalia; Mango's `root_color` remains the fallback behind it.
+  Noctalia's built-in `mango` theme template (enabled in
+  `apps/noctalia/config.toml`) writes `~/.config/mango/noctalia.conf`, which
+  `apps/mango/config.conf` sources so Mango follows the shell palette while
+  keeping its Everforest colors as fallback.
 
 ## Usage
 
@@ -111,6 +122,9 @@ checks and known fallbacks.
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
   [Desktops](#desktops). The session runs on Wayland with XDG portals, PipeWire,
   NetworkManager and CUPS; login goes through Noctalia Greeter.
+- Firefox's menu bar no longer opens on a bare `Alt` press
+  (`ui.key.menuAccessKeyFocuses = false` in `modules/features/base.nix`), so
+  Alt stays available to Mango.
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
 - Neovim is managed by Nix. Config changes need a rebuild. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
@@ -125,9 +139,16 @@ checks and known fallbacks.
   portals handle file choosers and screen sharing; remotes and apps are managed
   with the `flatpak` CLI rather than in Nix. See
   [First-time setup](#first-time-setup).
-- Terminal: Ghostty is the default for "open terminal here" and for the Noctalia
-  launcher. The config is `apps/ghostty/config`; tmux uses
-  vim-tmux-navigator.
+- Terminal: Monstar (pinned to `v1.4.1` in `flake.nix`) is the default for
+  "open terminal here", the Noctalia launcher and `SUPER+Return` in Mango.
+  The config is `apps/monstar/config`; tmux uses vim-tmux-navigator.
+- File manager: Thunar (`modules/features/thunar.nix`) is the default for
+  folders; `SUPER+e` launches it in Mango. Papirus-Dark supplies icons and GTK
+  apps use adw-gtk3, recolored live from the wallpaper by Noctalia's gtk3/gtk4
+  templates and its Thunar template (see `apps/noctalia/config.toml`).
+- Image viewer: Ristretto (`modules/features/image-viewer.nix`) is the default
+  for images, and Atril (`modules/features/pdf-reader.nix`) is the default PDF
+  reader. Both are GTK3 and follow the same theme and icons.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
 - Tailscale runs as a system service; enroll this device once with

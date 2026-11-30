@@ -46,13 +46,13 @@ in
         run-shell ${pkgs.tmuxPlugins.vim-tmux-navigator.rtp}
 
         # Terminal capabilities: keep the dotfiles' xterm-256color override and
-        # enable truecolor for Ghostty's terminfo, which does not advertise Tc.
+        # enable truecolor for monstar's terminfo where it is not advertised.
         set-option -ga terminal-overrides ",xterm-256color:Tc"
-        set-option -ga terminal-overrides ",xterm-ghostty:Tc"
+        set-option -ga terminal-overrides ",monstar:Tc"
 
         setw -g renumber-windows on
 
-        # Inherit Ghostty's Everforest surface instead of the removed grey theme.
+        # Inherit the terminal's surface colours instead of the removed grey theme.
         set -g theme terminal
         set -g status-style default
         set -g pane-border-style default

@@ -1,11 +1,12 @@
 {
-  # Ghostty is installed for every session and is the default for
+  # Monstar is installed for every session and is the default for
   # "open terminal here" in desktop applications. Its config is a plain file
-  # under apps/ghostty so it can be edited and hot-reloaded; Ghostty resolves
-  # custom-shader relative to the config file, so the shader is linked next to
-  # it under ~/.config/ghostty.
+  # under apps/monstar so it can be edited and hot-reloaded; Monstar reads it
+  # from ~/.config/monstar/config. The separate terminfo derivation puts its
+  # entry in the profile so curses apps (vim, less, ...) work.
 
   config,
+  inputs,
   ...
 }:
 let
@@ -13,24 +14,25 @@ let
 in
 {
 
-  flake.modules.nixos.terminal = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-      ghostty
-      # Ghostty uses TERM=xterm-ghostty; its terminfo entry lives in a
-      # separate output so curses apps (vim, less, ...) work.
-      ghostty.terminfo
-    ];
+  flake.modules.nixos.terminal = { pkgs, ... }:
+    let
+      monstar = inputs.monstar.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    {
+      environment.systemPackages = [
+        monstar
+        monstar.terminfo
+      ];
 
-    # The terminal used by "open terminal here" in desktop apps.
-    xdg.terminal-exec = {
-      enable = true;
-      settings.default = [ "com.mitchellh.ghostty.desktop" ];
-    };
+      # The terminal used by "open terminal here" in desktop apps.
+      xdg.terminal-exec = {
+        enable = true;
+        settings.default = [ "dev.rockorager.monstar.desktop" ];
+      };
 
-    hjem.users.${identity.username}.xdg.config.files = {
-      "ghostty/config".source = ../../apps/ghostty/config;
-      "ghostty/shaders/cursor_smear.glsl".source = ../../apps/ghostty/shaders/cursor_smear.glsl;
+      hjem.users.${identity.username}.xdg.config.files = {
+        "monstar/config".source = ../../apps/monstar/config;
+      };
     };
-  };
 
 }

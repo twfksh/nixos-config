@@ -20,6 +20,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Monstar is not packaged in nixpkgs. Pin it to a release tag and keep its
+    # Zig build on the same nixpkgs as the rest of the system.
+    monstar = {
+      url = "github:rockorager/monstar/v1.4.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # AppImage installer/manager, pinned to a release tag. `follows` keeps its
     # GTK/libadwaita build on the same nixpkgs as the rest of the system.
     app-manager = {

@@ -28,6 +28,16 @@ path = "~/Pictures/wallhaven-3q6m6y_3840x2160.png"
 mode   = "dark"
 source = "wallpaper"
 
+# Render the shell palette into other apps. Mango's config is declarative and
+# read-only, so Noctalia cannot add its `source` line itself; the line lives in
+# apps/mango/config.conf instead.
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids              = [ "gtk3", "gtk4", "mango" ]
+# Thunar's app-scoped CSS; the community catalog is fetched on first sync.
+enable_community_templates = true
+community_ids              = [ "thunar" ]
+
 [bar.main]
 position  = "top"
 layer     = "top"

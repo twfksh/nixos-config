@@ -137,6 +137,27 @@
         "type": "github"
       }
     },
+    "monstar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795525553,
+        "narHash": "sha256-ZjM+/teUxZN7CTOl3Ox/iQe4sxeHbpzJ04Iv8J8nocM=",
+        "owner": "rockorager",
+        "repo": "monstar",
+        "rev": "84e694538f77fce279b825def066966255646606",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rockorager",
+        "ref": "v1.4.1",
+        "repo": "monstar",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -190,6 +211,7 @@
         "hjem": "hjem",
         "import-tree": "import-tree",
         "mangowm": "mangowm",
+        "monstar": "monstar",
         "nixpkgs": "nixpkgs"
       }
     },

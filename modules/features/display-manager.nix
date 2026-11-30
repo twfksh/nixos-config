@@ -34,6 +34,18 @@ in
         user.default = identity.username;
         keyboard.layout = "us";
         clock.enabled = true;
+
+        # The greeter runs as its own greetd user before login, so it does not
+        # read the desktop shell's config. Pin the Synced scheme so it uses the
+        # palette/wallpaper/font that greeter_sync copies from Noctalia instead
+        # of falling back to the built-in Noctalia scheme, and hide the brand
+        # logo (a UI element, not part of the wallpaper).
+        appearance = {
+          scheme = "Synced";
+          theme_mode = "dark";
+          font_family = "Inter";
+          hide_logo = true;
+        };
       };
     };
 

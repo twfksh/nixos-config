@@ -60,8 +60,10 @@ in
     };
 
     # The NixOS module clears the default service PATH. Give Noctalia the
-    # system profile so commands, app launches and plugins resolve.
-    systemd.user.services.noctalia.path = [ config.system.path ];
+    # system profile so commands, app launches and plugins resolve, plus the
+    # setuid wrappers: greeter-sync calls `pkexec` by name and needs
+    # /run/wrappers/bin first, or polkit rejects it as "not setuid root".
+    systemd.user.services.noctalia.path = [ "/run/wrappers" config.system.path ];
 
     # Mango reaches graphical-session.target before it imports its Wayland
     # environment. If xdg-desktop-portal starts then, it activates

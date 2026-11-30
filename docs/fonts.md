@@ -32,9 +32,8 @@ families are only used for glyphs the requested family is missing. Noto is
 preferred over FreeSans and Unifont for Bengali because those have Bengali
 glyphs but do not shape conjuncts and matras correctly.
 
-Ghostty adds Noto Sans Bengali to `font-family` in
-`modules/features/terminal.nix`. Zed on Linux uses system fontconfig, so it
-needs no per-application font setting.
+Monstar and Zed on Linux use system fontconfig, so neither needs a
+per-application font setting; the Bengali fallback above covers both.
 
 ## Verify
 
@@ -45,7 +44,7 @@ printf 'বাংলা: ক্ষ জ্ঞ শ্রী সংখ্যা র
 ```
 
 The list should include Noto Sans Bengali and Noto Serif Bengali, and the sample
-text should shape correctly in GTK apps, Firefox and Ghostty.
+text should shape correctly in GTK apps, Firefox and Monstar.
 
 ## Adding another script
 
