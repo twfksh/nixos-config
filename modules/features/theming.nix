@@ -1,7 +1,7 @@
 {
   # Appearance shared by every session: GTK theme, icons, cursors, fonts and
   # the sound theme name. GTK colors follow Noctalia's wallpaper palette; see
-  # apps/noctalia/config.toml for its gtk3/gtk4 and Thunar templates.
+  # modules/features/noctalia/config.toml for its gtk3/gtk4 and Thunar templates.
 
   config,
   self,

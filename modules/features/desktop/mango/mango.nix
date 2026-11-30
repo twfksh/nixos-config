@@ -2,7 +2,7 @@
   # The MangoWM session. The compositor, its session entry and the portal /
   # XWayland / graphical-desktop plumbing come from the upstream 0.19.3 flake
   # module; this aspect adds the session services and links the plain config
-  # from apps/mango.
+  # kept beside it.
 
   config,
   inputs,
@@ -18,7 +18,7 @@ in
 
     programs.mango.enable = true;
 
-    # Mango handles the lid itself (switchbind in apps/mango/config.conf).
+    # Mango handles the lid itself (switchbind in ./config.conf).
     # logind must not suspend on lid close, or it would race the compositor
     # before Mango can disable the internal panel. The mango-lid script calls
     # `systemctl suspend` itself when the lid closes with no external monitor.
@@ -48,7 +48,7 @@ in
 
     # Noctalia is the shell layer: bar, launcher, notifications, wallpaper,
     # lock screen, screenshots, OSDs and the session menu. It also registers
-    # the polkit authentication agent (see apps/noctalia/config.toml).
+    # the polkit authentication agent (see modules/features/noctalia/config.toml).
     programs.noctalia = {
       enable = true;
       systemd.enable = true;
@@ -81,7 +81,7 @@ in
     };
 
     environment.systemPackages = with pkgs; [
-      # Lid handling. switchbind in apps/mango/config.conf calls this.
+      # Lid handling. switchbind in ./config.conf calls this.
       (pkgs.writeShellApplication {
         name = "mango-lid";
         runtimeInputs = [
@@ -183,8 +183,8 @@ in
     # after mango-session.target (see programs.noctalia above).
 
     hjem.users.${identity.username}.xdg.config.files = {
-      "mango/config.conf".source = ../../../apps/mango/config.conf;
-      "noctalia/config.toml".source = ../../../apps/noctalia/config.toml;
+      "mango/config.conf".source = ./config.conf;
+      "noctalia/config.toml".source = ../../noctalia/config.toml;
     };
   };
 

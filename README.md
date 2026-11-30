@@ -80,12 +80,12 @@ my.desktop = {
   is pinned to the `Synced` scheme and dark mode so it actually uses that
   palette, and its brand logo is hidden. Run **Settings → Security → Noctalia
   Greeter → Sync Now** and log out to refresh a stale login screen.
-- **Noctalia** (`apps/noctalia/config.toml`) is the whole shell layer: bar,
+- **Noctalia** (`modules/features/noctalia/config.toml`) is the whole shell layer: bar,
   launcher, notifications, wallpaper, lock screen, screenshots, OSDs, clipboard
   and the power/session menu. It runs as a `Type=notify` systemd user service
   ordered after `mango-session.target`, uses the native Mango backend for
   workspaces, and registers the polkit authentication agent.
-- The compositor config is the plain file `apps/mango/config.conf`, linked to
+- The compositor config is the plain file `modules/features/desktop/mango/config.conf`, linked to
   `~/.config/mango/config.conf`. Edit it, rebuild, then press `SUPER+r` to
   reload. Keybindings are Super-centric (Omarchy-style) and leave `CTRL`
   entirely to applications: `SUPER` launches apps, moves focus (`SUPER` +
@@ -99,8 +99,8 @@ my.desktop = {
   the Wayland environment. Wallpaper, notifications and the lock screen are
   owned by Noctalia; Mango's `root_color` remains the fallback behind it.
   Noctalia's built-in `mango` theme template (enabled in
-  `apps/noctalia/config.toml`) writes `~/.config/mango/noctalia.conf`, which
-  `apps/mango/config.conf` sources so Mango follows the shell palette while
+  `modules/features/noctalia/config.toml`) writes `~/.config/mango/noctalia.conf`,
+  which `modules/features/desktop/mango/config.conf` sources so Mango follows the shell palette while
   keeping its Everforest colors as fallback.
 
 ## Usage
@@ -149,7 +149,7 @@ checks and known fallbacks.
 - File manager: Thunar (`modules/features/thunar.nix`) is the default for
   folders; `SUPER+e` launches it in Mango. Papirus-Dark supplies icons and GTK
   apps use adw-gtk3, recolored live from the wallpaper by Noctalia's gtk3/gtk4
-  templates and its Thunar template (see `apps/noctalia/config.toml`).
+  templates and its Thunar template (see `modules/features/noctalia/config.toml`).
 - Image viewer: Ristretto (`modules/features/image-viewer.nix`) is the default
   for images, and Atril (`modules/features/pdf-reader.nix`) is the default PDF
   reader. Both are GTK3 and follow the same theme and icons.

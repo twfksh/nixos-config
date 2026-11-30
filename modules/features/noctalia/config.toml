@@ -30,7 +30,7 @@ source = "wallpaper"
 
 # Render the shell palette into other apps. Mango's config is declarative and
 # read-only, so Noctalia cannot add its `source` line itself; the line lives in
-# apps/mango/config.conf instead.
+# modules/features/desktop/mango/config.conf instead.
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids              = [ "gtk3", "gtk4", "mango" ]
