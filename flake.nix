@@ -12,7 +12,7 @@
       imports = [
         pins.flake-parts.flakeModules.modules
         (pins.import-tree ./modules)
-        (pins.import-tree ./hosts)
+        (pins.import-tree ./system)
       ];
     };
 }
