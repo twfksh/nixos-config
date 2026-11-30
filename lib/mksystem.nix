@@ -5,6 +5,7 @@
   systemModules,
   self,
   inputs,
+  aspects,
 }:
 name:
 {
@@ -23,7 +24,7 @@ nixpkgs.lib.nixosSystem {
   # Feature modules read `self.modules.nixos.*` and `inputs.<pin>`, so the
   # system needs the same arguments flake-parts gives top-level modules.
   specialArgs = {
-    inherit self inputs;
+    inherit self inputs aspects;
     currentSystem = system;
     currentSystemName = name;
   };

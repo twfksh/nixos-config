@@ -15,6 +15,8 @@ NixOS configuration for `toufiqspc`, built with
 - `systems/`: shared system definition and hardware scans. `hardware/` holds one
   file per machine (currently `laptop-x1c7.nix`); adding a machine means dropping
   a module there and adding a `mkSystem` line in `flake.nix`
+- `modules/flake/parts.nix`: flake-wide settings and the `aspects` mapping
+- `modules/bundles.nix`: groups features into bundles the system imports
 - `modules/contracts/`: shared top-level options (identity, desktop selection,
   theme) read by the features
 - `modules/contracts/identity.nix`: username, full name, email and hostname (edit
@@ -30,8 +32,11 @@ NixOS configuration for `toufiqspc`, built with
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
 Every `.nix` file under `modules/` and `systems/` is imported automatically as a
-top-level module; a feature then has to be added to the system's `imports` list
-in `systems/configuration.nix` to take effect. Features with a user-level half write
+top-level module. `modules/flake/parts.nix` exposes every feature as an
+`aspects.<name>` value, and `modules/bundles.nix` groups them into `bundle-base`,
+`bundle-tui` and `bundle-gui`; `systems/configuration.nix` imports those three
+bundles, so adding a feature means adding its aspect to a bundle rather than
+editing an imports list. Features with a user-level half write
 `hjem.users.<username>` from their NixOS module; there is no separate
 home-module registry.
 

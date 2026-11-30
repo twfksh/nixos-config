@@ -1,36 +1,10 @@
-{ self, inputs, ... }: {
+{ aspects, ... }: {
 
   flake.modules.nixos.systemConfiguration = { pkgs, lib, ... }: {
-    imports = [
-      self.modules.nixos.base
-      self.modules.nixos.impure
-      self.modules.nixos.kernel-hardening
-      self.modules.nixos.devel
-      self.modules.nixos.networking
-      self.modules.nixos.ssh
-      self.modules.nixos.docker
-      self.modules.nixos.input
-      self.modules.nixos.desktop
-      self.modules.nixos.idle
-      self.modules.nixos.displayManager
-      self.modules.nixos.terminal
-      self.modules.nixos.thunar
-      self.modules.nixos.imageViewer
-      self.modules.nixos.pdfReader
-      self.modules.nixos.theming
-      self.modules.nixos.fonts
-      self.modules.nixos.audio
-      self.modules.nixos.printing
-      self.modules.nixos.users
-      self.modules.nixos.shell
-      self.modules.nixos.appManager
-      self.modules.nixos.appimage
-      self.modules.nixos.flatpak
-      self.modules.nixos.tmux
-      self.modules.nixos.zed
-      self.modules.nixos.vcs
-      self.modules.nixos.nvim
-      self.modules.nixos.fastfetch
+    imports = with aspects; [
+      bundle-base
+      bundle-tui
+      bundle-gui
     ];
 
     # Use the systemd-boot EFI boot loader.
