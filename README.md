@@ -9,7 +9,9 @@ NixOS configuration for `toufiqspc`, built with
 - `flake.nix`: flake outputs; inputs come from tack
 - `.tack/`: tack pins (`pins.toml`), locks (`pins.lock.json`) and the resolver
   (`default.nix`) that turns pins into flake inputs
-- `system/`: host definition and the hardware scan
+- `systems/`: system definition and hardware scans. `hardware/` holds one file
+  per machine (currently `laptop-x1c7.nix`); adding a machine means dropping a
+  module there and switching the import in `systems/configuration.nix`
 - `modules/contracts/`: shared top-level options (identity, desktop selection,
   theme) read by the features
 - `modules/contracts/identity.nix`: username, full name, email and hostname (edit
@@ -24,9 +26,9 @@ NixOS configuration for `toufiqspc`, built with
   until listed.
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
-Every `.nix` file under `modules/` and `system/` is imported automatically as a
-top-level module; a feature then has to be added to the host's `imports` list in
-`system/configuration.nix` to take effect. Features with a user-level half write
+Every `.nix` file under `modules/` and `systems/` is imported automatically as a
+top-level module; a feature then has to be added to the system's `imports` list
+in `systems/configuration.nix` to take effect. Features with a user-level half write
 `hjem.users.<username>` from their NixOS module; there is no separate
 home-module registry.
 
@@ -45,7 +47,7 @@ module or generated in the module.
 
 ## First-time setup
 
-1. Check that `system/hardware-configuration.nix` matches this machine.
+1. Check that `systems/hardware/laptop-x1c7.nix` matches this machine.
    Regenerate it with `nixos-generate-config --show-hardware-config` if not.
 2. Set your details in `modules/contracts/identity.nix`.
 3. Stage new files. Flakes only see git-tracked files, so run `git add` on any new

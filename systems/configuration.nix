@@ -2,7 +2,7 @@
 
   flake.modules.nixos.systemConfiguration = { pkgs, lib, ... }: {
     imports = [
-      self.modules.nixos.systemHardware
+      self.modules.nixos."hardware-laptop-x1c7"
       self.modules.nixos.base
       self.modules.nixos.impure
       self.modules.nixos.kernel-hardening
@@ -70,7 +70,7 @@
 
     # Initial NixOS version this machine was installed with. Do not bump
     # this to track nixpkgs upgrades.
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 
 }
