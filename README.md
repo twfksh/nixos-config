@@ -7,9 +7,12 @@ NixOS configuration for `toufiqspc`, built with
 ## Layout
 
 - `flake.nix`: inputs and flake outputs
-- `system/`: host definition and the hardware scan
-- `modules/identity.nix`: username, full name, email and hostname (edit here only)
-- `modules/settings/desktop.nix`: which desktop sessions to install (edit here
+- `hosts/toufiqspc/`: host definition and the hardware scan
+- `modules/contracts/`: shared top-level options (identity, desktop selection,
+  theme) read by the features
+- `modules/contracts/identity.nix`: username, full name, email and hostname (edit
+  here only)
+- `modules/contracts/desktop.nix`: which desktop sessions to install (edit here
   to switch desktops); login goes through Noctalia Greeter
 - `modules/features/`: one file per feature. A feature can define the system
   part, the per-user part through Hjem (`hjem.users.<username>`), or both.
@@ -19,9 +22,9 @@ NixOS configuration for `toufiqspc`, built with
   Noctalia shell config and the Neovim config
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
-Every `.nix` file under `modules/` and `system/` is imported automatically as a
+Every `.nix` file under `modules/` and `hosts/` is imported automatically as a
 top-level module; a feature then has to be added to the host's `imports` list in
-`system/configuration.nix` to take effect. Features with a user-level half write
+`hosts/toufiqspc/configuration.nix` to take effect. Features with a user-level half write
 `hjem.users.<username>` from their NixOS module; there is no separate
 home-module registry.
 
@@ -36,9 +39,9 @@ generated in the module.
 
 ## First-time setup
 
-1. Check that `system/hardware-configuration.nix` matches this machine. Regenerate
-   it with `nixos-generate-config --show-hardware-config` if not.
-2. Set your details in `modules/identity.nix`.
+1. Check that `hosts/toufiqspc/hardware-configuration.nix` matches this machine.
+   Regenerate it with `nixos-generate-config --show-hardware-config` if not.
+2. Set your details in `modules/contracts/identity.nix`.
 3. Stage new files. Flakes only see git-tracked files, so run `git add` on any new
    file before building.
 4. Build and switch:
