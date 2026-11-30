@@ -9,6 +9,7 @@
 }:
 let
   identity = config.identity;
+  themeCfg = config.theme;
 in
 {
 
@@ -48,9 +49,9 @@ in
       ];
 
       settings = {
-        theme = "macOS Classic Dark";
-        buffer_font_family = "JetBrainsMono Nerd Font";
-        terminal.font_family = "JetBrainsMono Nerd Font";
+        theme = themeCfg.zedTheme;
+        buffer_font_family = themeCfg.monoFont;
+        terminal.font_family = themeCfg.monoFont;
 
         # Format only the languages explicitly configured below.
         format_on_save = "off";

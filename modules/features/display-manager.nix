@@ -12,6 +12,7 @@
 }:
 let
   identity = config.identity;
+  themeCfg = config.theme;
 in
 {
   flake.modules.nixos.displayManager = { pkgs, config, ... }: {
@@ -43,7 +44,7 @@ in
         appearance = {
           scheme = "Synced";
           theme_mode = "dark";
-          font_family = "Inter";
+          font_family = themeCfg.shellFont;
           hide_logo = true;
         };
       };

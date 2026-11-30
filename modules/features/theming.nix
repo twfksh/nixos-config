@@ -3,11 +3,14 @@
   # the sound theme name. GTK colors follow Noctalia's wallpaper palette; see
   # apps/noctalia/config.toml for its gtk3/gtk4 and Thunar templates.
 
+  config,
   self,
   inputs,
   ...
 }:
-
+let
+  themeCfg = config.theme;
+in
 {
   flake.modules.nixos.theming = { pkgs, lib, ... }: {
     # Papirus for icons, adw-gtk3 as the GTK widget style that Noctalia
@@ -29,12 +32,12 @@
 
     # Cursor for XWayland and other non-Wayland-native clients.
     environment.sessionVariables = {
-      XCURSOR_THEME = "Yaru";
-      XCURSOR_SIZE = "24";
+      XCURSOR_THEME = themeCfg.cursorTheme;
+      XCURSOR_SIZE = toString themeCfg.cursorSize;
     };
 
     # GTK applications get their fallback cursor from the icon theme.
-    xdg.icons.fallbackCursorThemes = [ "Yaru" ];
+    xdg.icons.fallbackCursorThemes = [ themeCfg.cursorTheme ];
 
     # Event sounds and the sound theme for GTK apps.
     xdg.sounds.enable = true;
@@ -48,16 +51,16 @@
       {
         settings = {
           "org/gnome/desktop/interface" = {
-            gtk-theme = "adw-gtk3-dark";
-            icon-theme = "Papirus-Dark";
-            cursor-theme = "Yaru";
-            cursor-size = lib.gvariant.mkInt32 24;
-            color-scheme = "prefer-dark";
+            gtk-theme = themeCfg.gtkTheme;
+            icon-theme = themeCfg.iconTheme;
+            cursor-theme = themeCfg.cursorTheme;
+            cursor-size = lib.gvariant.mkInt32 themeCfg.cursorSize;
+            color-scheme = themeCfg.colorScheme;
             # No static accent: Noctalia's generated GTK CSS supplies the
             # wallpaper-derived one.
-            font-name = "Ubuntu Sans 11";
-            document-font-name = "Ubuntu Sans 11";
-            monospace-font-name = "JetBrainsMono Nerd Font 13";
+            font-name = "${themeCfg.uiFont} ${toString themeCfg.uiFontSize}";
+            document-font-name = "${themeCfg.uiFont} ${toString themeCfg.uiFontSize}";
+            monospace-font-name = "${themeCfg.monoFont} ${toString themeCfg.monoFontSize}";
             # Enable shell/GTK animations.
             enable-animations = true;
           };
