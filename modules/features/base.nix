@@ -34,6 +34,10 @@
     time.timeZone = "Asia/Dhaka";
     i18n.defaultLocale = "en_US.UTF-8";
 
+    # CLI for the tack pins in .tack/. Pins are resolved at eval time; this
+    # installs the tool used to update them (`tack update`, `tack look`).
+    programs.tack.enable = true;
+
     # The one browser, shared by every desktop session.
     programs.firefox.enable = true;
 

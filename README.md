@@ -6,7 +6,9 @@ NixOS configuration for `toufiqspc`, built with
 
 ## Layout
 
-- `flake.nix`: inputs and flake outputs
+- `flake.nix`: flake outputs; inputs come from tack
+- `.tack/`: tack pins (`pins.toml`), locks (`pins.lock.json`) and the resolver
+  (`default.nix`) that turns pins into flake inputs
 - `hosts/toufiqspc/`: host definition and the hardware scan
 - `modules/contracts/`: shared top-level options (identity, desktop selection,
   theme) read by the features
@@ -114,8 +116,16 @@ Quote the flake reference, since zsh treats `#` as a glob.
 ```sh
 sudo nixos-rebuild switch --flake '.#default'   # apply
 sudo nixos-rebuild test --flake '.#default'     # apply without making it the boot default
-nix flake update                                # update inputs
+tack look                                       # show input drift
+tack update                                     # update inputs (all, or name one)
+tack undo                                       # roll back the last tack edit
 ```
+
+`tack` is installed on the system. Pins are declared in `.tack/pins.toml` and
+locked in `.tack/pins.lock.json`; `flake.lock` is now minimal because `flake.nix`
+declares no inputs. The branch-based pins (nixpkgs, flake-parts, hjem) carry
+`?rev=` to keep the versions from the previous flake.lock — remove it when you
+want `tack update` to follow the branch again.
 
 ## Screen sharing
 

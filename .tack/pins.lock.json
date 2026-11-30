@@ -1,0 +1,66 @@
+{
+  "app-manager": {
+    "type": "github",
+    "owner": "kem-a",
+    "repo": "AppManager",
+    "rev": "7d9d53ef8995b39d6c919462712a88d6076af49a",
+    "narHash": "sha256-IwQl5gyMcIP+1dXMED7C+zeo9PrezO4EQ1yML/RnHAI=",
+    "lastModified": 1788333476
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+    "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
+    "lastModified": 1790898470
+  },
+  "hjem": {
+    "type": "github",
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "414dbed9d65167f7a062d6292fe24eaf3f359ac7",
+    "narHash": "sha256-m0Dmp18AtrsD+X4HXRQ/jfEU7jg89P+7kjUf+Raz0t0=",
+    "lastModified": 1795415752
+  },
+  "hjem-impure": {
+    "type": "github",
+    "owner": "Rexcrazy804",
+    "repo": "hjem-impure",
+    "rev": "9f54caff3b90d48e710dbadf523e181a549f09ee",
+    "narHash": "sha256-xkatHz2jk+a9ItymU6zVob3LO5mOyGhYr4EAg38U4KM=",
+    "lastModified": 1791632013
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110
+  },
+  "mangowm": {
+    "type": "github",
+    "owner": "mangowm",
+    "repo": "mango",
+    "rev": "9e8938671089a2053680bba968e9995e31dec2ac",
+    "narHash": "sha256-SoUPfCz8Cz5GPIPYiETaQktxwS6lZc+otu35ZCLubNY=",
+    "lastModified": 1795745474
+  },
+  "monstar": {
+    "type": "github",
+    "owner": "rockorager",
+    "repo": "monstar",
+    "rev": "84e694538f77fce279b825def066966255646606",
+    "narHash": "sha256-ZjM+/teUxZN7CTOl3Ox/iQe4sxeHbpzJ04Iv8J8nocM=",
+    "lastModified": 1795525553
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+    "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+    "lastModified": 1795234589
+  }
+}

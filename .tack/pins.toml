@@ -1,0 +1,66 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.app-manager]
+url = "github:kem-a/AppManager/v3.8.0"
+
+[inputs.app-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts?rev=024633cd702b10285db5cb19b40ad48d2399ba60"
+
+[inputs.hjem]
+url = "github:feel-co/hjem?rev=414dbed9d65167f7a062d6292fe24eaf3f359ac7"
+
+[inputs.hjem.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.hjem-impure]
+url = "github:Rexcrazy804/hjem-impure"
+
+[inputs.hjem-impure.follows]
+hjem = "hjem"
+nixpkgs = "nixpkgs"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
+[inputs.mangowm]
+url = "github:mangowm/mango/0.19.3"
+
+[inputs.mangowm.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.monstar]
+url = "github:rockorager/monstar/v1.4.1"
+
+[inputs.monstar.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable?rev=2786a2a72088ecf32aea5b3ec52099e6a7cff78f"
