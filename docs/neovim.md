@@ -21,8 +21,9 @@ Hjem. It is adapted from <https://github.com/twfksh/neovimrc>.
 - The colorscheme defaults to `vague`. `everforest_better_performance = 1` is
   fine because the config files become writable once `hjem-impure` relinks
   them into `modules/features/nvim/`.
-- Until those dots are relinked, Hjem's links point into the read-only store,
-  so config edits still need a rebuild: `sudo nixos-rebuild switch --flake '.#default'`.
+- After a rebuild, run `hjem-impure` to relink these files into the repo. Until
+  then Hjem's links point into the read-only store and config edits need
+  `sudo nixos-rebuild switch --flake '.#default'`.
 
 ## LSP keys
 

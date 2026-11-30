@@ -4,6 +4,7 @@
     imports = [
       self.modules.nixos.systemHardware
       self.modules.nixos.base
+      self.modules.nixos.impure
       self.modules.nixos.kernel-hardening
       self.modules.nixos.devel
       self.modules.nixos.networking

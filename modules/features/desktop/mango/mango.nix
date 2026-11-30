@@ -10,6 +10,7 @@
 }:
 let
   identity = config.identity;
+  dots = config.dotsDir;
 in
 {
 
@@ -183,8 +184,8 @@ in
     # after mango-session.target (see programs.noctalia above).
 
     hjem.users.${identity.username}.xdg.config.files = {
-      "mango/config.conf".source = ./config.conf;
-      "noctalia/config.toml".source = ../../noctalia/config.toml;
+      "mango/config.conf".source = dots + "/desktop/mango/config.conf";
+      "noctalia/config.toml".source = dots + "/noctalia/config.toml";
     };
   };
 

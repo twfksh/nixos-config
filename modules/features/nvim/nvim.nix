@@ -8,6 +8,7 @@
 }:
 let
   identity = config.identity;
+  dots = config.dotsDir;
 in
 {
 
@@ -21,9 +22,9 @@ in
       packages = [ pkgs.neovim ];
 
       xdg.config.files = {
-        "nvim/init.lua".source = ./init.lua;
-        "nvim/lua".source = ./lua;
-        "nvim/after".source = ./after;
+        "nvim/init.lua".source = dots + "/nvim/init.lua";
+        "nvim/lua".source = dots + "/nvim/lua";
+        "nvim/after".source = dots + "/nvim/after";
       };
     };
   };

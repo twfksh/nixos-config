@@ -37,6 +37,10 @@ links files from the store into `$HOME`, and installs packages through
 `programs.*` options, so a config is either a plain file beside its feature
 module or generated in the module.
 
+`modules/features/impure.nix` enables hjem-impure: after a rebuild, run
+`hjem-impure` to make Hjem files writable and relink plain configs into
+`modules/features/`. A rebuild restores the store links.
+
 ## First-time setup
 
 1. Check that `hosts/toufiqspc/hardware-configuration.nix` matches this machine.

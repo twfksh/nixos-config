@@ -12,6 +12,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Turns Hjem's read-only links into writable copies and relinks the plain
+    # config files kept beside their feature modules back into this repo.
+    hjem-impure = {
+      url = "github:Rexcrazy804/hjem-impure";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.hjem.follows = "hjem";
+    };
+
     # MangoWM, pinned to the upstream 0.19.3 tag. The pinned nixpkgs still has
     # 0.18.6; `follows` keeps the build on the system nixpkgs, which provides
     # the wlroots_0_20 it needs.

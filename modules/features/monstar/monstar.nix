@@ -11,6 +11,7 @@
 }:
 let
   identity = config.identity;
+  dots = config.dotsDir;
 in
 {
 
@@ -31,7 +32,7 @@ in
       };
 
       hjem.users.${identity.username}.xdg.config.files = {
-        "monstar/config".source = ./config;
+        "monstar/config".source = dots + "/monstar/config";
       };
     };
 

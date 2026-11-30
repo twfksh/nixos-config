@@ -99,6 +99,29 @@
         "type": "github"
       }
     },
+    "hjem-impure": {
+      "inputs": {
+        "hjem": [
+          "hjem"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791632013,
+        "narHash": "sha256-xkatHz2jk+a9ItymU6zVob3LO5mOyGhYr4EAg38U4KM=",
+        "owner": "Rexcrazy804",
+        "repo": "hjem-impure",
+        "rev": "9f54caff3b90d48e710dbadf523e181a549f09ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Rexcrazy804",
+        "repo": "hjem-impure",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -209,6 +232,7 @@
         "app-manager": "app-manager",
         "flake-parts": "flake-parts",
         "hjem": "hjem",
+        "hjem-impure": "hjem-impure",
         "import-tree": "import-tree",
         "mangowm": "mangowm",
         "monstar": "monstar",
