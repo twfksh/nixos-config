@@ -2,7 +2,6 @@
 
   flake.modules.nixos.systemConfiguration = { pkgs, lib, ... }: {
     imports = [
-      self.modules.nixos."hardware-laptop-x1c7"
       self.modules.nixos.base
       self.modules.nixos.impure
       self.modules.nixos.kernel-hardening

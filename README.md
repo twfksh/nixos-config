@@ -6,12 +6,15 @@ NixOS configuration for `toufiqspc`, built with
 
 ## Layout
 
-- `flake.nix`: flake outputs; inputs come from tack
+- `flake.nix`: flake outputs; inputs come from tack, systems from `lib/mksystem.nix`
 - `.tack/`: tack pins (`pins.toml`), locks (`pins.lock.json`) and the resolver
   (`default.nix`) that turns pins into flake inputs
-- `systems/`: system definition and hardware scans. `hardware/` holds one file
-  per machine (currently `laptop-x1c7.nix`); adding a machine means dropping a
-  module there and switching the import in `systems/configuration.nix`
+- `lib/mksystem.nix`: factory that builds each named `nixosConfigurations` entry
+  from the feature modules plus one machine's hardware module
+- `Makefile`: `make switch|test|build|check` for the selected `NIXNAME`
+- `systems/`: shared system definition and hardware scans. `hardware/` holds one
+  file per machine (currently `laptop-x1c7.nix`); adding a machine means dropping
+  a module there and adding a `mkSystem` line in `flake.nix`
 - `modules/contracts/`: shared top-level options (identity, desktop selection,
   theme) read by the features
 - `modules/contracts/identity.nix`: username, full name, email and hostname (edit
@@ -54,7 +57,7 @@ module or generated in the module.
    file before building.
 4. Build and switch:
    ```sh
-   sudo nixos-rebuild switch --flake '.#default'
+   sudo nixos-rebuild switch --flake '.#laptop-x1c7'
    ```
 5. Log in through Noctalia Greeter and pick **Mango** as the session.
 6. Open a new terminal. The first start clones zap and its plugins, so it needs
@@ -116,12 +119,17 @@ my.desktop = {
 Quote the flake reference, since zsh treats `#` as a glob.
 
 ```sh
-sudo nixos-rebuild switch --flake '.#default'   # apply
-sudo nixos-rebuild test --flake '.#default'     # apply without making it the boot default
+sudo nixos-rebuild switch --flake '.#laptop-x1c7'   # apply
+sudo nixos-rebuild test --flake '.#laptop-x1c7'     # apply without making it the boot default
 tack look                                       # show input drift
 tack update                                     # update inputs (all, or name one)
 tack undo                                       # roll back the last tack edit
+make switch                                     # same, using the selected NIXNAME
 ```
+
+The Makefile detects the hostname (`toufiqspc` → `laptop-x1c7`, otherwise the
+hostname itself) and exposes `switch`, `test`, `build` and `check` targets.
+Override the selection with `NIXNAME=some-machine make switch`.
 
 `tack` is installed on the system. Pins are declared in `.tack/pins.toml` and
 locked in `.tack/pins.lock.json`; `flake.lock` is now minimal because `flake.nix`

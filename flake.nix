@@ -8,11 +8,26 @@
         overrides = inputs.tackOverrides or { };
       };
     in
-    pins.flake-parts.lib.mkFlake { inputs = inputs // pins; } {
-      imports = [
-        pins.flake-parts.flakeModules.modules
-        (pins.import-tree ./modules)
-        (pins.import-tree ./systems)
-      ];
-    };
+    pins.flake-parts.lib.mkFlake { inputs = inputs // pins; } (
+      {
+        config,
+        self,
+        ...
+      }:
+      {
+        imports = [
+          pins.flake-parts.flakeModules.modules
+          (pins.import-tree ./modules)
+          (pins.import-tree ./systems)
+        ];
+
+        config.flake.nixosConfigurations.laptop-x1c7 =
+          (import ./lib/mksystem.nix {
+            nixpkgs = pins.nixpkgs;
+            systemModules = config.flake.modules.nixos;
+            inherit self;
+            inputs = inputs // pins;
+          }) "laptop-x1c7" { hardware = "laptop-x1c7"; };
+      }
+    );
 }
