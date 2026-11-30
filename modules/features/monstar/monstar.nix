@@ -1,7 +1,7 @@
 {
   # Monstar is installed for every session and is the default for
   # "open terminal here" in desktop applications. Its config is a plain file
-  # under apps/monstar so it can be edited and hot-reloaded; Monstar reads it
+  # beside this module so it can be edited and hot-reloaded; Monstar reads it
   # from ~/.config/monstar/config. The separate terminfo derivation puts its
   # entry in the profile so curses apps (vim, less, ...) work.
 
@@ -31,7 +31,7 @@ in
       };
 
       hjem.users.${identity.username}.xdg.config.files = {
-        "monstar/config".source = ../../apps/monstar/config;
+        "monstar/config".source = ./config;
       };
     };
 

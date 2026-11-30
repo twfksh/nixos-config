@@ -14,12 +14,12 @@ NixOS configuration for `toufiqspc`, built with
   here only)
 - `modules/contracts/desktop.nix`: which desktop sessions to install (edit here
   to switch desktops); login goes through Noctalia Greeter
-- `modules/features/`: one file per feature. A feature can define the system
-  part, the per-user part through Hjem (`hjem.users.<username>`), or both.
-- `modules/features/desktop/`: one file per desktop session. `index.nix` composes
-  the ones listed in `my.desktop.sessions`; a session file is inert until listed.
-- `apps/`: non-Nix files used by modules: the Mango and Monstar configs, the
-  Noctalia shell config and the Neovim config
+- `modules/features/`: one file or directory per feature. A feature can define
+  the system part, the per-user part through Hjem (`hjem.users.<username>`), or
+  both. Plain config files live beside the module that links them.
+- `modules/features/desktop/`: one directory per desktop session. `index.nix`
+  composes the ones listed in `my.desktop.sessions`; a session file is inert
+  until listed.
 - `docs/`: reference notes for Zed, Neovim and screen sharing
 
 Every `.nix` file under `modules/` and `hosts/` is imported automatically as a
@@ -34,8 +34,8 @@ Per-user files and packages are declared with Hjem directly from the feature
 modules (`hjem.users.<username>`). Hjem runs during `nixos-rebuild switch`,
 links files from the store into `$HOME`, and installs packages through
 `/etc/profiles/per-user/<username>`. Hjem is not Home Manager: there are no
-`programs.*` options, so a config is either a plain file under `apps/` or
-generated in the module.
+`programs.*` options, so a config is either a plain file beside its feature
+module or generated in the module.
 
 ## First-time setup
 
@@ -145,7 +145,7 @@ checks and known fallbacks.
   [First-time setup](#first-time-setup).
 - Terminal: Monstar (pinned to `v1.4.1` in `flake.nix`) is the default for
   "open terminal here", the Noctalia launcher and `SUPER+Return` in Mango.
-  The config is `apps/monstar/config`; tmux uses vim-tmux-navigator.
+  The config is `modules/features/monstar/config`; tmux uses vim-tmux-navigator.
 - File manager: Thunar (`modules/features/thunar.nix`) is the default for
   folders; `SUPER+e` launches it in Mango. Papirus-Dark supplies icons and GTK
   apps use adw-gtk3, recolored live from the wallpaper by Noctalia's gtk3/gtk4
