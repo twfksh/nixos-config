@@ -129,8 +129,8 @@ checks and known fallbacks.
   (`ui.key.menuAccessKeyFocuses = false` in `modules/features/base.nix`), so
   Alt stays available to Mango.
 - Shell is zsh with zap plugins and vi keys (`jk` to leave insert mode).
-- Neovim is a plain package; its Lua config lives in `apps/nvim/` and plugins
-  are installed by Neovim itself with `vim.pack`. See `docs/neovim.md`.
+- Neovim is a plain package; its Lua config lives in `modules/features/nvim/`
+  and plugins are installed by Neovim itself with `vim.pack`. See `docs/neovim.md`.
 - AppManager (AppImage installer) is installed per-user through
   `modules/features/app-manager.nix`. Its flake input is pinned to a release tag
   in `flake.nix`; the same module sets the defaults for double-clicking

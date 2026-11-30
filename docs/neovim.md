@@ -1,7 +1,7 @@
 # Neovim
 
-Neovim 0.12 is installed as a plain package in `modules/features/nvim.nix`.
-Its Lua config lives in `apps/nvim/` and is linked into `~/.config/nvim/` by
+Neovim 0.12 is installed as a plain package in `modules/features/nvim/nvim.nix`.
+Its Lua config lives beside that module and is linked into `~/.config/nvim/` by
 Hjem. It is adapted from <https://github.com/twfksh/neovimrc>.
 
 ## How it's wired
@@ -13,14 +13,14 @@ Hjem. It is adapted from <https://github.com/twfksh/neovimrc>.
   through `modules/features/base.nix`. There is no Nix wrapper or plugin list,
   and no `packloadall`.
 - `vim.pack` records plugin revisions in `~/.config/nvim/nvim-pack-lock.json`.
-  `apps/nvim/nvim-pack-lock.json` is a mirrored snapshot from upstream;
-  Neovim rewrites the live copy locally after the first launch.
+  `modules/features/nvim/nvim-pack-lock.json` is a mirrored snapshot from
+  upstream; Neovim rewrites the live copy locally after the first launch.
 - Language servers are installed by Mason (`ensure_installed` in `init.lua`)
   and enabled with `vim.lsp.enable(...)`. Nix-provided servers from
   `modules/features/devel.nix` stay on `PATH`; they can overlap with Mason's.
 - The colorscheme defaults to `vague`. `everforest_better_performance = 1` is
   fine because the config files become writable once `hjem-impure` relinks
-  them into `apps/nvim/`.
+  them into `modules/features/nvim/`.
 - Until those dots are relinked, Hjem's links point into the read-only store,
   so config edits still need a rebuild: `sudo nixos-rebuild switch --flake '.#default'`.
 
