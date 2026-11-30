@@ -10,8 +10,12 @@
       self.modules.nixos.docker
       self.modules.nixos.input
       self.modules.nixos.desktop
+      self.modules.nixos.idle
       self.modules.nixos.displayManager
       self.modules.nixos.terminal
+      self.modules.nixos.thunar
+      self.modules.nixos.imageViewer
+      self.modules.nixos.pdfReader
       self.modules.nixos.theming
       self.modules.nixos.fonts
       self.modules.nixos.audio
