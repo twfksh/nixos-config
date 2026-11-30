@@ -1,46 +1,50 @@
 # Neovim
 
-Installed and configured in `modules/features/nvim.nix` with Hjem.
-The Lua config lives in `apps/nvim/`.
+Neovim 0.12 is installed as a plain package in `modules/features/nvim.nix`.
+Its Lua config lives in `apps/nvim/` and is linked into `~/.config/nvim/` by
+Hjem. It is adapted from <https://github.com/twfksh/neovimrc>.
 
 ## How it's wired
 
-- `init.lua`, `lua/` and `after/` are linked into `~/.config/nvim/`.
-- The wrapper built in `modules/features/nvim.nix` prepends the nixpkgs plugins
-  to Neovim's packpath, so `$MYVIMRC` is the real config path and
-  `init.lua` can call `packloadall`.
-- `~/.config/nvim/{init.lua,lua,after}` are read-only store symlinks. Anything that
-  writes into the config dir (e.g. colorscheme syntax caches) must be pointed
-  elsewhere or disabled — see `everforest_better_performance` in `init.lua`.
-- Plugins come from nixpkgs. There is no plugin manager.
-- Language servers and tools are on the system `PATH` through
-  `modules/features/devel.nix`. Mason is not used.
-- Changes need a rebuild: `sudo nixos-rebuild switch --flake '.#default'`.
-
-`init.lua` starts with `vim.cmd("packloadall")`. Plugins are loaded after `init.lua`
-by default, but this config requires them at the top of the file, so keep that line.
+- `init.lua`, `lua/` and `after/` are linked into `~/.config/nvim/`, so
+  `$MYVIMRC` is the real config path.
+- Plugins are declared with `vim.pack.add(...)` at the top of `init.lua` and
+  downloaded on first use into Neovim's data directory. `git` is on `PATH`
+  through `modules/features/base.nix`. There is no Nix wrapper or plugin list,
+  and no `packloadall`.
+- `vim.pack` records plugin revisions in `~/.config/nvim/nvim-pack-lock.json`.
+  `apps/nvim/nvim-pack-lock.json` is a mirrored snapshot from upstream;
+  Neovim rewrites the live copy locally after the first launch.
+- Language servers are installed by Mason (`ensure_installed` in `init.lua`)
+  and enabled with `vim.lsp.enable(...)`. Nix-provided servers from
+  `modules/features/devel.nix` stay on `PATH`; they can overlap with Mason's.
+- The colorscheme defaults to `vague`. `everforest_better_performance = 1` is
+  fine because the config files become writable once `hjem-impure` relinks
+  them into `apps/nvim/`.
+- Until those dots are relinked, Hjem's links point into the read-only store,
+  so config edits still need a rebuild: `sudo nixos-rebuild switch --flake '.#default'`.
 
 ## LSP keys
 
-`lua/lsp/mappings.lua` adds buffer-local `gd` (go to definition) and `gD` (go to
-declaration), mapped only when an attached server supports the request so they
-do not shadow Vim's tags lookup elsewhere. `]d` and `[d` jump between
+Neovim 0.12 defaults apply: `grn` rename, `gra` code action, `grr` references,
+`gri` implementation, `grt` type definition, `gO` document symbols, `K` hover.
+
+`lua/lsp/mappings.lua` adds buffer-local `gd` (go to definition) and `gD` (go
+to declaration), mapped only when an attached server supports the request so
+they do not shadow Vim's tags lookup elsewhere. `]d` and `[d` jump between
 diagnostics.
 
-The rest are Neovim 0.12 defaults: `grn` rename, `gra` code action, `grr`
-references, `gri` implementation, `grt` type definition, `gO` document symbols,
-`K` hover. The config also has fzf-lua pickers on `<leader>fr` (references),
+The config also has fzf-lua pickers on `<leader>fr` (references),
 `<leader>fd` (document diagnostics), `<leader>ca` (code actions) and
-`<leader>ft` (type definitions).
-
-fzf-lua is registered as the `vim.ui.select` implementation, so any chooser the
-editor opens itself — a jump with several locations, `vim.lsp.buf.code_action`
-— uses the same picker and window style as the rest.
+`<leader>ft` (type definitions). `vim.ui.select` uses the same picker, so
+multi-location `gd`/`gD` jumps and code actions share its window style.
 
 ## Adding things
 
-- **Plugin:** add `pkgs.vimPlugins.<name>` to `programs.neovim.plugins`, then configure
-  it in `init.lua`.
-- **Language server:** add its nixpkgs package to `extraPackages`, then enable it with
-  `vim.lsp.enable({ ... })` in `init.lua`. Names must match the server's `nvim-lspconfig` name.
-- Check package and plugin names with `nix search nixpkgs <name>` before adding them.
+- **Plugin:** add its GitHub URL to `vim.pack.add({ ... })` in `init.lua`, then
+  restart Neovim so it is downloaded.
+- **Language server:** add its name to Mason's `ensure_installed` list and to
+  `vim.lsp.enable({ ... })` in `init.lua`. Names must match the server's
+  `nvim-lspconfig` name.
+- Check health with `:checkhealth vim.pack` and `:checkhealth vim.lsp` inside
+  Neovim.
