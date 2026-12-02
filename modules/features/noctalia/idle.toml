@@ -1,0 +1,32 @@
+# Idle ladder for the Mango session. Noctalia owns the lock screen, DPMS and
+# the idle timers; see modules/features/idle.nix for the supporting services.
+#
+# This file is linked into ~/.config/noctalia/, where Noctalia merges every
+# *.toml file. Values set through the Settings UI land in
+# ~/.local/state/noctalia/settings.toml and override this file.
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+# Fade a click-through overlay before acting, and cancel it if the user
+# becomes active again. Gives a visual warning before locking.
+pre_action_fade_seconds = 2
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300              # 5 min
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 330              # 30 s after the lock
+locked_timeout = 30
+action = "screen_off"
+
+# idle-suspend only suspends on battery; on AC it does nothing so the machine
+# stays reachable over Tailscale. Locking and DPMS still apply on AC.
+[idle.behavior.lock-and-suspend]
+enabled = true
+timeout = 1800             # 30 min
+locked_timeout = 1500      # still 30 min total after an automatic lock
+action = "command"
+command = "idle-suspend"

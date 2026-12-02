@@ -21,8 +21,9 @@ in
 
     # Mango handles the lid itself (switchbind in ./config.conf).
     # logind must not suspend on lid close, or it would race the compositor
-    # before Mango can disable the internal panel. The mango-lid script calls
-    # `systemctl suspend` itself when the lid closes with no external monitor.
+    # before Mango can disable the internal panel. The mango-lid script turns
+    # the panel off and stays awake on AC (so the machine remains reachable
+    # over Tailscale), and calls `systemctl suspend` on battery.
     # NixOS reloads logind, so this does not disturb the running session.
     services.logind.settings.Login = {
       HandleLidSwitch = "ignore";
@@ -32,8 +33,11 @@ in
 
     # Dynamic lid behavior: on close with an external monitor, move the
     # external to the origin and disable the internal panel, which makes Mango
-    # migrate its windows. On open, re-enable the internal panel and restore
-    # the side-by-side layout; Mango moves the windows back based on oldmonname.
+    # migrate its windows. On battery with no external monitor, suspend. On AC
+    # with no external monitor, leave the session running with DPMS off so
+    # Tailscale/SSH stays reachable. On open, re-enable the internal panel and
+    # restore the side-by-side layout; Mango moves the windows back based on
+    # oldmonname.
 
     # Mango sets XDG_CURRENT_DESKTOP=mango and imports the session environment
     # into systemd and dbus itself. The upstream module routes ScreenCast and
@@ -64,7 +68,10 @@ in
     # system profile so commands, app launches and plugins resolve, plus the
     # setuid wrappers: greeter-sync calls `pkexec` by name and needs
     # /run/wrappers/bin first, or polkit rejects it as "not setuid root".
-    systemd.user.services.noctalia.path = [ "/run/wrappers" config.system.path ];
+    systemd.user.services.noctalia.path = [
+      "/run/wrappers"
+      config.system.path
+    ];
 
     # Mango reaches graphical-session.target before it imports its Wayland
     # environment. If xdg-desktop-portal starts then, it activates
@@ -88,6 +95,7 @@ in
         runtimeInputs = [
           config.programs.mango.package
           pkgs.jq
+          pkgs.noctalia
           pkgs.systemd
           pkgs.wlr-randr
         ];
@@ -96,6 +104,24 @@ in
 
           lid_state() {
             awk '{print $2}' /proc/acpi/button/lid/LID/state 2>/dev/null || echo open
+          }
+
+          # An unreadable AC state is treated as "on AC" so a missing sysfs
+          # entry never suspends a machine that may be serving a remote
+          # session over Tailscale.
+          ac_online() {
+            ac_state=""
+            for f in /sys/class/power_supply/A*/online; do
+              [ -r "$f" ] || continue
+              ac_state="$(cat "$f")"
+              if [ "$ac_state" = 1 ]; then
+                return 0
+              fi
+            done
+            if [ -z "$ac_state" ]; then
+              return 0
+            fi
+            return 1
           }
 
           # exec_once runs early in session startup; give the IPC socket a
@@ -148,10 +174,15 @@ in
               # external stays at x=1920 and the remaining layout has a gap.
               wlr-randr --output "$external" --pos 0,0
               mmsg dispatch "disable_monitor,$internal" >/dev/null 2>&1 || true
+            elif ac_online; then
+              # Stay reachable over Tailscale while plugged in; only the panel
+              # goes dark. Idle locking still applies.
+              noctalia msg dpms-off >/dev/null 2>&1 || true
             else
               systemctl suspend
             fi
           else
+            noctalia msg dpms-on >/dev/null 2>&1 || true
             enable_internal
             if [ -n "$external" ]; then
               wlr-randr \
@@ -186,6 +217,7 @@ in
     hjem.users.${identity.username}.xdg.config.files = {
       "mango/config.conf".source = dots + "/desktop/mango/config.conf";
       "noctalia/config.toml".source = dots + "/noctalia/config.toml";
+      "noctalia/avatar-placeholder.svg".source = dots + "/noctalia/avatar-placeholder.svg";
     };
   };
 
