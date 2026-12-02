@@ -8,6 +8,9 @@
 [shell]
 font_family  = "Inter"
 polkit_agent = true
+# Neutral silhouette bundled with this repo; replaces the wallpaper crop that
+# used to sit in AccountsService. Deployed next to this file by mango.nix.
+avatar_path  = "~/.config/noctalia/avatar-placeholder.svg"
 
 # Copy wallpaper, palette and monitor layout to the Noctalia Greeter.
 [shell.greeter_sync]
@@ -33,10 +36,13 @@ source = "wallpaper"
 # modules/features/desktop/mango/config.conf instead.
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids              = [ "gtk3", "gtk4", "mango" ]
-# Thunar's app-scoped CSS; the community catalog is fetched on first sync.
+# kcolorscheme writes the KDE color scheme and merges it into kdeglobals for
+# both KDE-framework apps and plain Qt apps (see modules/features/theming.nix).
+# The `qt` (qt5ct/qt6ct) template is not used.
+builtin_ids              = [ "gtk3", "gtk4", "mango", "luciole", "kcolorscheme" ]
+# The community catalog is fetched on first sync.
 enable_community_templates = true
-community_ids              = [ "thunar" ]
+community_ids              = [ "zathura", "yazi" ]
 
 [bar.main]
 position  = "top"
@@ -54,3 +60,16 @@ enable_daemon = true
 [lockscreen]
 enabled             = true
 lock_before_suspend = true
+
+# Noctalia's official plugin catalog. The screen recorder is only the UI: the
+# recorder binary, region picker and VAAPI driver come from
+# modules/features/screen-recording.nix and systems/hardware/laptop-x1c7.nix.
+# Runtime plugin choices (sources, per-plugin settings) live in
+# ~/.local/state/noctalia/settings.toml and take precedence over this file.
+[plugins]
+enabled = [ "noctalia/screen_recorder" ]
+
+[[plugins.source]]
+name     = "official"
+kind     = "git"
+location = "https://github.com/noctalia-dev/official-plugins"

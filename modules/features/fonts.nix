@@ -68,7 +68,10 @@
 
       # This file is applied after the generic aliases above. The appended
       # families are only used for glyphs the requested font is missing.
+      # localConf is written verbatim as local.conf, so it needs the fontconfig
+      # root element; without it fontconfig rejects the whole file.
       localConf = ''
+        <fontconfig>
         <!-- Nerd Font icons for JetBrains Mono. -->
         <match target="pattern">
           <test qual="any" name="family"><string>JetBrains Mono</string></test>
@@ -97,6 +100,7 @@
             <string>Noto Sans Bengali</string>
           </edit>
         </match>
+        </fontconfig>
       '';
     };
   };

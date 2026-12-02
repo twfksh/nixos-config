@@ -33,6 +33,10 @@
           type = lib.types.str;
           description = "Zed color theme.";
         };
+        qtStyle = lib.mkOption {
+          type = lib.types.str;
+          description = "Qt widget style used by plasma-integration (e.g. Fusion).";
+        };
         gtkTheme = lib.mkOption {
           type = lib.types.str;
           description = "GTK widget theme name.";
@@ -64,6 +68,7 @@
     monoFontSize = 13;
     shellFont = "Inter";
     zedTheme = "macOS Classic Dark";
+    qtStyle = "Fusion";
     gtkTheme = "adw-gtk3-dark";
     iconTheme = "Papirus-Dark";
     cursorTheme = "Yaru";
