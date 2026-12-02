@@ -29,7 +29,7 @@ NixOS configuration for `toufiqspc`, built with
 - `modules/features/desktop/`: one directory per desktop session. `index.nix`
   composes the ones listed in `my.desktop.sessions`; a session file is inert
   until listed.
-- `docs/`: reference notes for Zed, Neovim and screen sharing
+- `docs/`: reference notes for Zed, Neovim, fooyin, screen sharing and recording
 
 Every `.nix` file under `modules/` and `systems/` is imported automatically as a
 top-level module. `modules/flake/parts.nix` exposes every feature as an
@@ -100,7 +100,8 @@ my.desktop = {
   launcher, notifications, wallpaper, lock screen, screenshots, OSDs, clipboard
   and the power/session menu. It runs as a `Type=notify` systemd user service
   ordered after `mango-session.target`, uses the native Mango backend for
-  workspaces, and registers the polkit authentication agent.
+  workspaces, and registers the polkit authentication agent. The Control Center
+  avatar is a neutral placeholder bundled in `modules/features/noctalia/`.
 - The compositor config is the plain file `modules/features/desktop/mango/config.conf`, linked to
   `~/.config/mango/config.conf`. Edit it, rebuild, then press `SUPER+r` to
   reload. Keybindings are Super-centric (Omarchy-style) and leave `CTRL`
@@ -149,6 +150,19 @@ Flatpak apps; `noctalia dmenu` provides the picker. Google Meet, Jitsi and
 browser-based Discord need no extra setup. See `docs/screen-sharing.md` for the
 checks and known fallbacks.
 
+## Screen recording
+
+Noctalia's `screen_recorder` plugin records with `gpu-screen-recorder`
+(hardware VAAPI on the UHD 620). `SUPER+ALT+r` toggles a recording; the bar
+widget and the Control Center (`SUPER+s`) expose the same toggle plus a replay
+buffer. See `docs/screen-recording.md` for sources, settings and debugging.
+
+## Music
+
+fooyin (Qt6) is the music player and the default handler for audio files. It
+follows the Noctalia palette through KColorScheme; no manual selection is
+needed. See `docs/fooyin.md`.
+
 ## Notes
 
 - Desktop sessions are selected in `modules/settings/desktop.nix`; see
@@ -169,19 +183,38 @@ checks and known fallbacks.
   AppImages expect. Files downloaded by hand still need `chmod +x` to run from
   a terminal; GUI launches work through AppManager's desktop entries.
 - Flatpak is enabled in `modules/features/flatpak.nix`. The session's XDG
-  portals handle file choosers and screen sharing; remotes and apps are managed
+  portals handle file choosers (Luciole, with GTK fallback) and screen
+  sharing; remotes and apps are managed
   with the `flatpak` CLI rather than in Nix. See
   [First-time setup](#first-time-setup).
 - Terminal: Monstar (pinned to `v1.4.1` in `flake.nix`) is the default for
-  "open terminal here", the Noctalia launcher and `SUPER+Return` in Mango.
+  "open terminal here", the Noctalia launcher and `SUPER+SHIFT+Return` in Mango.
   The config is `modules/features/monstar/config`; tmux uses vim-tmux-navigator.
-- File manager: Thunar (`modules/features/thunar.nix`) is the default for
-  folders; `SUPER+e` launches it in Mango. Papirus-Dark supplies icons and GTK
-  apps use adw-gtk3, recolored live from the wallpaper by Noctalia's gtk3/gtk4
-  templates and its Thunar template (see `modules/features/noctalia/config.toml`).
-- Image viewer: Ristretto (`modules/features/image-viewer.nix`) is the default
-  for images, and Atril (`modules/features/pdf-reader.nix`) is the default PDF
-  reader. Both are GTK3 and follow the same theme and icons.
+  `SUPER+Return` opens Monstar attached to the local Rex server's `monstar`
+  session. `SUPER+ALT+Return` opens Rex Launch (`twfksh/rex-launch`), which
+  lists the shells in local and saved Rex hosts' `monstar` sessions and attaches
+  the selected one.
+- File manager: Luciole (`modules/features/luciole.nix`, pinned to the
+  `cachix` branch of `noctalia-dev/luciole`) is the GUI default for folders;
+  `SUPER+e` launches it in Mango and `dev.noctalia.luciole.desktop` handles
+  `inode/directory`. It also serves Open/Save dialogs through the XDG portal
+  (GTK stays the fallback), so a portal restart or logout is needed after the
+  first switch. Its palette comes from Noctalia's built-in `luciole` template,
+  which writes `~/.config/luciole/colors.toml`; Papirus-Dark supplies the
+  icons. Noctalia also recolors GTK apps via its gtk3/gtk4
+  templates (see `modules/features/noctalia/config.toml`).
+- Image viewer: Swayimg (`modules/features/image-viewer.nix`) is the default
+  for images. It is a native Wayland viewer and does not follow the palette.
+- Document viewer: Zathura (`modules/features/pdf-reader.nix`, the
+  `zathura_mupdf` build) handles PDFs, EPUB, CBZ and XPS. Its `zathurarc`
+  includes a `noctaliarc` written by Noctalia's `zathura` community template,
+  so it follows the wallpaper palette.
+- Qt/KDE apps (fooyin and any KDE app such as Dolphin or Okular) follow the
+  same palette through KColorScheme. `modules/features/theming.nix` enables
+  `qt.enable`, sets `QT_QPA_PLATFORMTHEME=kde` and installs plasma-integration
+  plus kio, while Noctalia's `kcolorscheme` template merges the palette into
+  `~/.config/kdeglobals`; icons and fonts come from `/etc/xdg/kdeglobals`.
+  See `docs/fooyin.md`.
 - Git and Jujutsu share the identity from `modules/identity.nix`.
 - Rootless Docker runs as a systemd user service started at login.
 - Tailscale runs as a system service; enroll this device once with
