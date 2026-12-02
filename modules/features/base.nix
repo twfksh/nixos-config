@@ -13,14 +13,14 @@
     # Dedupe identical files in the store via hardlinks.
     nix.settings.auto-optimise-store = true;
 
-    # Garbage collection: drop system/root profile generations older than two
-    # weeks along with the store paths they alone reference. Run it in the
+    # Garbage collection: keep only the three most recent system/root profile
+    # generations along with the store paths they alone reference. Run it in the
     # small hours rather than whenever the timer happens to fire at login.
     nix.gc = {
       automatic = true;
       dates = "Sun 04:00";
-      # Keep the current generation plus two for rollback. The old
-      # --delete-older-than 14d policy kept roughly two weeks of daily
+      # Keep the last three generations (current plus two for rollback). The
+      # old --delete-older-than 14d policy kept roughly two weeks of daily
       # rebuilds (29 generations) in the store.
       options = "--delete-generations +3";
     };
@@ -74,6 +74,49 @@
       gh
       chafa
       fastfetch
+
+      # Archives
+      unzip
+      zip
+      p7zip
+      unar
+      cpio
+
+      # CLI utilities
+      file
+      tree
+      jq
+      yq-go
+      diffutils
+      patch
+      lsof
+      ltrace
+      ncdu
+      btop
+      bat
+      eza
+
+      # Hardware and system inspection
+      pciutils
+      usbutils
+      dmidecode
+      lm_sensors
+      smartmontools
+      ethtool
+      iw
+
+      # Network diagnostics
+      dnsutils
+      nmap
+      mtr
+      tcpdump
+      socat
+      netcat-openbsd
+
+      # Crypto and secrets
+      gnupg
+      openssl
+      age
     ];
   };
 

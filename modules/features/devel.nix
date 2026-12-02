@@ -32,6 +32,23 @@ in
       libtool
       tree-sitter
       gdb
+
+      # Build systems and code generators
+      ninja
+      meson
+      bison
+      flex
+      m4
+      gettext
+      texinfo
+
+      # Build helpers
+      patchelf
+      ccache
+      sccache
+      valgrind
+      bear
+
       # CodeLLDB debug adapter, from the VS Code extension's prebuilt binary.
       (writeShellScriptBin "codelldb" ''
         exec ${vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb "$@"

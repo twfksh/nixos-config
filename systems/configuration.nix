@@ -12,8 +12,9 @@
     boot.loader.efi.canTouchEfiVariables = true;
 
     # Keep the boot menu short so the EFI partition doesn't fill up with old
-    # kernels and initrds. The store paths themselves are cleaned by nix.gc.
-    boot.loader.systemd-boot.configurationLimit = 10;
+    # kernels and initrds. Mirrors the 3-generation retention in nix.gc; the
+    # store paths themselves are cleaned by nix.gc.
+    boot.loader.systemd-boot.configurationLimit = 3;
 
     # Don't sit in the boot menu countdown; one second is still enough to pick
     # an older generation if needed.
