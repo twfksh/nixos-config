@@ -69,6 +69,16 @@ in
         fi
       }
 
+      # Yazi: quit into the directory you were browsing.
+      function y() {
+        local tmp="$(mktemp "''${TMPDIR:-/tmp}/yazi-cwd.XXXXXX")" cwd
+        yazi "$@" --cwd-file="$tmp"
+        if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+          builtin cd -- "$cwd"
+        fi
+        rm -f -- "$tmp"
+      }
+
       eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
     '';
   };

@@ -3,7 +3,8 @@
   # feature itself; adding a feature means adding its aspect to one bundle.
   aspects,
   ...
-}: {
+}:
+{
   flake.modules.nixos = {
     bundle-base.imports = with aspects; [
       base
@@ -25,6 +26,7 @@
       terminal
       tmux
       nvim
+      yazi
       zed
       vcs
       fastfetch
@@ -38,9 +40,12 @@
       idle
       displayManager
       input
-      thunar
+      luciole
       imageViewer
       pdfReader
+      screenRecording
+      fooyin
+      mpv
     ];
   };
 }

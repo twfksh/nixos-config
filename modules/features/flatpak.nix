@@ -1,7 +1,8 @@
 {
   # Flatpak runs sandboxed desktop apps. The XDG portals it needs are provided
   # by the Mango session (xdg-desktop-portal-wlr for screen sharing and
-  # xdg-desktop-portal-gtk for file choosers), so this module only turns the
+  # Luciole with xdg-desktop-portal-gtk as fallback for file choosers), so
+  # this module only turns the
   # Flatpak service on.
   #
   # Remotes and apps are managed with the `flatpak` CLI: they live in

@@ -41,5 +41,10 @@
 
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+    # VAAPI driver for the UHD 620. gpu-screen-recorder (screen recording) and
+    # anything else encoding through libva need iHD; mesa alone provides no
+    # *_drv_video.so for Intel.
+    hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   };
 }
