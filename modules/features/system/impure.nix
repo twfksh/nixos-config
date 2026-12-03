@@ -25,7 +25,7 @@ in
       inherit dotsDir dotsDirImpure;
     };
 
-    systemd.services."hjem-impure-${identity.username}" = {
+    systemd.services."hjem-impure@${identity.username}" = {
       description = "Make Hjem links writable and relink dots";
       after = [ "hjem-activate@${identity.username}.service" ];
       requires = [ "hjem-activate@${identity.username}.service" ];
