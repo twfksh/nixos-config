@@ -18,6 +18,7 @@
       fonts
       audio
       printing
+      usbguard
     ];
 
     bundle-tui.imports = with aspects; [
