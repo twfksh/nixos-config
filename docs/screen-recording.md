@@ -13,7 +13,7 @@ widget, the Control Center tile and `noctalia msg plugin` are thin clients.
   is what lets KMS capture (`focused`, `region`, `screen`) read the framebuffer
   without running the recorder as root. It also installs `slurp`, the region
   picker.
-- `systems/hardware/laptop-x1c7.nix` puts `intel-media-driver` in
+- `systems/hardware/thinkpad-x1-carbon-gen7.nix` puts `intel-media-driver` in
   `hardware.graphics.extraPackages`. gpu-screen-recorder encodes through VAAPI
   on the UHD 620, and mesa ships no Intel `iHD_drv_video.so`.
 - `modules/features/noctalia/config.toml` enables the plugin from the official

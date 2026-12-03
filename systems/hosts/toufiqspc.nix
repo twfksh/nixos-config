@@ -4,10 +4,10 @@
   # bundles and the hardware module, and owns everything that is specific to
   # this host. Adding a machine means a hardware module plus a file like this.
 
-  flake.modules.nixos."host-laptop-x1c7" = {
+  flake.modules.nixos."host-toufiqspc" = {
     imports = [
       aspects.systemConfiguration
-      aspects."hardware-laptop-x1c7"
+      aspects."hardware-thinkpad-x1-carbon-gen7"
       aspects.bundle-base
       aspects.bundle-tui
       aspects.bundle-gui

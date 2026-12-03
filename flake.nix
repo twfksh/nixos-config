@@ -22,13 +22,13 @@
           (pins.import-tree ./systems)
         ];
 
-        config.flake.nixosConfigurations.laptop-x1c7 =
+        config.flake.nixosConfigurations.toufiqspc =
           (import ./lib/mksystem.nix {
             nixpkgs = pins.nixpkgs;
             systemModules = config.flake.modules.nixos;
             inherit self aspects;
             inputs = inputs // pins;
-          }) "laptop-x1c7" { };
+          }) "toufiqspc" { };
       }
     );
 }

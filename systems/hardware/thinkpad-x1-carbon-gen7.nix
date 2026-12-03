@@ -2,7 +2,7 @@
 # Keep this in sync with the machine's actual hardware; prefer editing
 # systems/configuration.nix or modules/features/* for everything else.
 { self, inputs, ... }: {
-  flake.modules.nixos."hardware-laptop-x1c7" = { config, lib, modulesPath, ... }: {
+  flake.modules.nixos."hardware-thinkpad-x1-carbon-gen7" = { config, lib, modulesPath, ... }: {
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
       inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-7th-gen

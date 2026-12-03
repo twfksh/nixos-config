@@ -1,10 +1,6 @@
 # Select the named NixOS configuration. Override with `NIXNAME=... make ...`.
-HOST := $(shell hostname -s)
-ifeq ($(HOST),toufiqspc)
-NIXNAME ?= laptop-x1c7
-else
-NIXNAME ?= $(HOST)
-endif
+# Configurations are hostname-keyed, so the local hostname is the default.
+NIXNAME ?= $(shell hostname -s)
 
 .PHONY: switch test build check
 switch:

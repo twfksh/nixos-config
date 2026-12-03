@@ -7,7 +7,7 @@ NixOS configuration for `toufiqspc`, built with
 ## Apply
 
 ```sh
-sudo nixos-rebuild switch --flake '.#laptop-x1c7'   # or: make switch
+sudo nixos-rebuild switch --flake '.#toufiqspc'   # or: make switch
 ```
 
 The flake reference is quoted because zsh treats `#` as a glob. New files must be

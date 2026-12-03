@@ -63,7 +63,7 @@ lock_before_suspend = true
 
 # Noctalia's official plugin catalog. The screen recorder is only the UI: the
 # recorder binary, region picker and VAAPI driver come from
-# modules/features/screen-recording.nix and systems/hardware/laptop-x1c7.nix.
+# modules/features/screen-recording.nix and systems/hardware/thinkpad-x1-carbon-gen7.nix.
 # Runtime plugin choices (sources, per-plugin settings) live in
 # ~/.local/state/noctalia/settings.toml and take precedence over this file.
 [plugins]

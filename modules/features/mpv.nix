@@ -1,7 +1,7 @@
 {
   # mpv is the default video player. It runs natively on Wayland with GPU
   # output, and VA-API decoding uses the iHD driver installed in
-  # systems/hardware/laptop-x1c7.nix. Audio files stay with fooyin.
+  # systems/hardware/thinkpad-x1-carbon-gen7.nix. Audio files stay with fooyin.
 
   config,
   ...
