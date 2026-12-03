@@ -9,11 +9,6 @@
 }: {
   imports = [ inputs.flake-parts.flakeModules.modules ];
 
-  options.flake.lib = lib.mkOption {
-    type = lib.types.lazyAttrsOf lib.types.raw;
-    default = {};
-  };
-
   config._module.args.aspects = lib.mapAttrs (name: module: {
     key = "nixos-config#aspects.${name}";
     imports = [ module ];

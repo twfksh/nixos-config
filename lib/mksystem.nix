@@ -25,7 +25,5 @@ nixpkgs.lib.nixosSystem {
   # system needs the same arguments flake-parts gives top-level modules.
   specialArgs = {
     inherit self inputs aspects;
-    currentSystem = system;
-    currentSystemName = name;
   };
 }
