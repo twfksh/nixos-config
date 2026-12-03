@@ -1,6 +1,6 @@
 {
   # Composes the selected desktop sessions. Each session lives in its own file
-  # and is inert until listed in `my.desktop.sessions`, so adding another
+  # and is inert until listed in `desktop.sessions`, so adding another
   # desktop (niri, sway, ...) is a new file plus one list entry.
 
   self,
@@ -9,7 +9,7 @@
 }:
 
 let
-  inherit (config.my.desktop) sessions;
+  inherit (config.desktop) sessions;
 in
 {
   flake.modules.nixos.desktop = { ... }: {

@@ -8,7 +8,7 @@
 }:
 
 {
-  options.my.desktop = lib.mkOption {
+  options.desktop = lib.mkOption {
     type = lib.types.submodule {
       options = {
         sessions = lib.mkOption {
@@ -23,7 +23,7 @@
     };
   };
 
-  config.my.desktop = {
+  config.desktop = {
     sessions = [ "mango" ];
   };
 }
