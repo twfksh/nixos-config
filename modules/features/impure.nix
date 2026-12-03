@@ -6,27 +6,18 @@
 
   config,
   inputs,
-  lib,
   ...
 }:
 let
   identity = config.identity;
 in
 {
-  options.dotsDir = lib.mkOption {
-    type = lib.types.str;
-    default = "${./.}";
-    description = "Pure path to modules/features, shared with hjem-impure relinking.";
-  };
-
-  config = {
-    flake.modules.nixos.impure = {
-      hjem.extraModules = [ inputs.hjem-impure.hjemModules.default ];
-      hjem.users.${identity.username}.impure = {
-        enable = true;
-        dotsDir = config.dotsDir;
-        dotsDirImpure = "/home/toufiq/nixos-config/modules/features";
-      };
+  flake.modules.nixos.impure = {
+    hjem.extraModules = [ inputs.hjem-impure.hjemModules.default ];
+    hjem.users.${identity.username}.impure = {
+      enable = true;
+      dotsDir = config.dotsDir;
+      dotsDirImpure = config.dotsDirImpure;
     };
   };
 }
