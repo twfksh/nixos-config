@@ -71,3 +71,21 @@ url = "github:noctalia-dev/luciole/cachix"
 [inputs.dux-icons]
 url = "github:duxlabs-dev/dux-icons?rev=1a9c30395e37af8333e3bd67c465650f4ae18111"
 type = "fetch"
+
+[inputs.elio]
+url = "github:elio-fm/elio/v1.15.0"
+
+[inputs.elio.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nur]
+url = "github:nix-community/NUR"
+
+[inputs.nur.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware"
+
+[inputs.nixos-hardware.follows]
+nixpkgs = "nixpkgs"

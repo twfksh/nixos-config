@@ -15,6 +15,14 @@
     "narHash": "sha256-ScgH1EHBX+5jeLffrLAKB73yjmlul1Hy6bPj1WorDIM=",
     "lastModified": 1795341415
   },
+  "elio": {
+    "type": "github",
+    "owner": "elio-fm",
+    "repo": "elio",
+    "rev": "fcc8fb9471979a9b61981ed9513325249235bd5f",
+    "narHash": "sha256-tHfkNnt5o91VVKHCCRUEJEcdLMYYy5QQC5+E0zT1veQ=",
+    "lastModified": 1793611920
+  },
   "flake-parts": {
     "type": "github",
     "owner": "hercules-ci",
@@ -71,6 +79,14 @@
     "narHash": "sha256-ZjM+/teUxZN7CTOl3Ox/iQe4sxeHbpzJ04Iv8J8nocM=",
     "lastModified": 1795525553
   },
+  "nixos-hardware": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixos-hardware",
+    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+    "lastModified": 1796139414
+  },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
@@ -78,5 +94,13 @@
     "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
     "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
     "lastModified": 1795234589
+  },
+  "nur": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "NUR",
+    "rev": "1dca379fbb131d1a5e4907c0a6005677149f90a0",
+    "narHash": "sha256-Cbv4iNvJTXvWcXymiE9zQaDiK6QT6Ov06XxGZeRA3Dc=",
+    "lastModified": 1796232591
   }
 }
