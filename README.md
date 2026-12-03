@@ -16,11 +16,13 @@ The flake reference is quoted because zsh treats `#` as a glob. New files must b
 ## Where things live
 
 - `.tack/pins.toml`: flake inputs; `tack update`, `tack look`, `tack undo`
-- `modules/contracts/identity.nix`: username, full name, email, hostname
+- `modules/contracts/identity.nix`: username, full name, email
 - `modules/contracts/desktop.nix`: which desktop sessions to install
 - `modules/features/`: one file or directory per feature (system part and/or
   Hjem user part)
 - `modules/bundles.nix`: groups features into bundles; add new aspects here
+- `systems/hosts/`: one composition root per machine (hostname, stateVersion,
+  bundles, hardware)
 - `systems/hardware/`: one hardware module per machine
 
 Everything under `modules/` and `systems/` is imported automatically.
