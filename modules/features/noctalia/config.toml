@@ -42,7 +42,7 @@ enable_builtin_templates = true
 builtin_ids              = [ "gtk3", "gtk4", "mango", "luciole", "kcolorscheme" ]
 # The community catalog is fetched on first sync.
 enable_community_templates = true
-community_ids              = [ "zathura", "yazi" ]
+community_ids              = [ "zathura" ]
 
 [bar.main]
 position  = "top"

@@ -26,7 +26,7 @@
       terminal
       tmux
       nvim
-      yazi
+      elio
       zed
       vcs
       fastfetch

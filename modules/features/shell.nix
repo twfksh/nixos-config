@@ -69,15 +69,12 @@ in
         fi
       }
 
-      # Yazi: quit into the directory you were browsing.
-      function y() {
-        local tmp="$(mktemp "''${TMPDIR:-/tmp}/yazi-cwd.XXXXXX")" cwd
-        yazi "$@" --cwd-file="$tmp"
-        if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-          builtin cd -- "$cwd"
-        fi
-        rm -f -- "$tmp"
-      }
+      # Elio: leave the shell in the directory you were browsing. Its own
+      # integration wraps `elio` (not an alias) so `q` changes directory and
+      # `Q` does not, and it passes the chooser flags through untouched.
+      if (( $+commands[elio] )); then
+        eval "$(elio shell init zsh)"
+      fi
 
       eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
     '';
