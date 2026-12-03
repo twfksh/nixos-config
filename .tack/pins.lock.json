@@ -7,14 +7,6 @@
     "narHash": "sha256-IwQl5gyMcIP+1dXMED7C+zeo9PrezO4EQ1yML/RnHAI=",
     "lastModified": 1788333476
   },
-  "dux-icons": {
-    "type": "github",
-    "owner": "duxlabs-dev",
-    "repo": "dux-icons",
-    "rev": "1a9c30395e37af8333e3bd67c465650f4ae18111",
-    "narHash": "sha256-ScgH1EHBX+5jeLffrLAKB73yjmlul1Hy6bPj1WorDIM=",
-    "lastModified": 1795341415
-  },
   "elio": {
     "type": "github",
     "owner": "elio-fm",
