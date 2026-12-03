@@ -9,26 +9,13 @@
       };
     in
     pins.flake-parts.lib.mkFlake { inputs = inputs // pins; } (
-      {
-        config,
-        self,
-        aspects,
-        ...
-      }:
+      { ... }:
       {
         imports = [
           pins.flake-parts.flakeModules.modules
           (pins.import-tree ./modules)
-          (pins.import-tree ./systems)
+          (pins.import-tree ./hosts)
         ];
-
-        config.flake.nixosConfigurations.toufiqspc =
-          (import ./lib/mksystem.nix {
-            nixpkgs = pins.nixpkgs;
-            systemModules = config.flake.modules.nixos;
-            inherit self aspects;
-            inputs = inputs // pins;
-          }) "toufiqspc" { };
       }
     );
 }
