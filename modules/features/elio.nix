@@ -26,6 +26,10 @@ in
       pkgs.poppler-utils # PDF page previews
       pkgs.ffmpeg-headless # media metadata, thumbnails, extra image formats
       pkgs.resvg # SVG previews
+      pkgs.imagemagick # `magick`: SVG fallback when resvg cannot render it
+      pkgs.libarchive # `bsdtar`: rare archive formats and ISO fallback
+      pkgs.cdrkit # `isoinfo`: additional ISO listing fallback
+      pkgs.unrar # RAR/CBR fallback (unfree; `_7zz-rar` already has RAR)
       pkgs.zoxide # `z`: jump from directory history
     ];
   };
