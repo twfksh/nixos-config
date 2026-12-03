@@ -40,8 +40,13 @@ Files under `dots/` are symlinked back into the repository after Hjem
 activation, so edits are live and survive rebuilds. Other Hjem files are made
 writable copies and are replaced on the next rebuild.
 
-After a rebuild the `hjem-impure-toufiq` service runs automatically. To run it
-manually:
+After a rebuild the `hjem-impure@toufiq.service` unit runs automatically. The
+`@toufiq` follows systemd's per-user instance naming, but this is a concrete
+unit generated for `toufiq`; unlike `hjem-activate@.service`, there is no
+`hjem-impure@.service` template. A second user would need a real template with
+a per-user dispatcher.
+
+To run it manually:
 
 ```sh
 hjem-impure
