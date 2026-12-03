@@ -2,9 +2,10 @@
 # Keep this in sync with the machine's actual hardware; prefer editing
 # systems/configuration.nix or modules/features/* for everything else.
 { self, inputs, ... }: {
-  flake.modules.nixos."hardware-laptop-x1c7" = { config, lib, pkgs, modulesPath, ... }: {
+  flake.modules.nixos."hardware-laptop-x1c7" = { config, lib, modulesPath, ... }: {
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-7th-gen
     ];
 
     boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
@@ -42,9 +43,18 @@
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
+    # nixos-hardware's ThinkPad modules pull in services.throttled by default;
+    # it targets pre-8th-gen models and this machine (7th-gen X1 Carbon, 8th-gen
+    # Intel CPU) does not need it. Upstream uses mkDefault, so a plain false
+    # wins.
+    services.throttled.enable = false;
+
     # VAAPI driver for the UHD 620. gpu-screen-recorder (screen recording) and
     # anything else encoding through libva need iHD; mesa alone provides no
-    # *_drv_video.so for Intel.
-    hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+    # *_drv_video.so for Intel. nixos-hardware already installs it into
+    # hardware.graphics.extraPackages, so it is not listed here. mediaRuntime
+    # keeps its default: the Gen9.5 alternative (intel-media-sdk) is insecure
+    # in nixpkgs.
+    hardware.intelgpu.vaapiDriver = "intel-media-driver";
   };
 }
