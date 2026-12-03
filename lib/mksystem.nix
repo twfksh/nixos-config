@@ -10,16 +10,14 @@
 name:
 {
   system ? "x86_64-linux",
-  hardware ? name,
   ...
 }:
 nixpkgs.lib.nixosSystem {
   inherit system;
 
-  modules = [
-    systemModules.systemConfiguration
-    systemModules."hardware-${hardware}"
-  ];
+  # The host aspect imports the shared policy, bundles and hardware module;
+  # this only has to pick the entry point.
+  modules = [ systemModules."host-${name}" ];
 
   # Feature modules read `self.modules.nixos.*` and `inputs.<pin>`, so the
   # system needs the same arguments flake-parts gives top-level modules.

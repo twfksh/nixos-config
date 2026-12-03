@@ -1,11 +1,8 @@
-{ aspects, ... }: {
+{ ... }: {
 
+  # Shared system policy for every host. Host-specific values (hostname,
+  # stateVersion) live in systems/hosts/.
   flake.modules.nixos.systemConfiguration = { pkgs, lib, ... }: {
-    imports = with aspects; [
-      bundle-base
-      bundle-tui
-      bundle-gui
-    ];
 
     # Use the systemd-boot EFI boot loader.
     boot.loader.systemd-boot.enable = true;
@@ -41,10 +38,6 @@
 
     # A weekly fstrim can land at login and compete for I/O with the session.
     services.fstrim.interval = "monthly";
-
-    # Initial NixOS version this machine was installed with. Do not bump
-    # this to track nixpkgs upgrades.
-    system.stateVersion = "26.11";
   };
 
 }

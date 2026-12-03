@@ -28,7 +28,7 @@
             systemModules = config.flake.modules.nixos;
             inherit self aspects;
             inputs = inputs // pins;
-          }) "laptop-x1c7" { hardware = "laptop-x1c7"; };
+          }) "laptop-x1c7" { };
       }
     );
 }

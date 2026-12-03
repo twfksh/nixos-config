@@ -1,12 +1,6 @@
-{ self, inputs, config, ... }:
-let
-  identity = config.identity;
-in
-{
+{ ... }: {
 
   flake.modules.nixos.networking = { ... }: {
-    networking.hostName = identity.hostname;
-
     # Enable networking.
     networking.networkmanager.enable = true;
 

@@ -19,10 +19,6 @@
           type = lib.types.str;
           description = "Email address used for version control identity.";
         };
-        hostname = lib.mkOption {
-          type = lib.types.str;
-          description = "Hostname of this machine.";
-        };
       };
     };
   };
@@ -32,7 +28,6 @@
     uid = 1000;
     fullName = "Toufiq Shishir";
     email = "toufiqshishir@outlook.com";
-    hostname = "toufiqspc";
   };
 
 }
