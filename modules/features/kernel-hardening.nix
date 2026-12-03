@@ -3,7 +3,7 @@
   # command-line mitigations, and module blacklists. Tailscale and rootless
   # Docker need loose (2) reverse-path filtering, so strict (1) is not used.
 
-  flake.modules.nixos.kernel-hardening = {
+  flake.modules.nixos.kernelHardening = {
     boot.kernel.sysctl = {
       # Restrict access to kernel logs and pointers
       "kernel.dmesg_restrict" = 1;

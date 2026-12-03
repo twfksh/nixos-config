@@ -9,7 +9,7 @@
     bundle-base.imports = with aspects; [
       base
       impure
-      kernel-hardening
+      kernelHardening
       networking
       ssh
       docker
