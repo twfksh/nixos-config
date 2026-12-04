@@ -1,0 +1,25 @@
+# Transparent elio theme. Elio's defaults are opaque; setting a background
+# field to "none" resets it to the terminal's default, so Monstar's own
+# background shows through. Based on upstream's examples/themes/transparent.
+# Foreground, accent and selection colors are left at elio's defaults.
+# Deployed to ~/.config/elio/theme.toml by modules/features/dev/elio.nix.
+
+[palette]
+bg = "none"
+chrome = "none"
+chrome_alt = "none"
+border = "#6f7d8d"
+panel = "none"
+panel_alt = "none"
+surface = "none"
+elevated = "none"
+button_bg = "none"
+button_disabled_bg = "none"
+sidebar_active = "#1a2a43"
+accent_soft = "none"
+progress_bar = "#41a0dc"
+path_bg = "none"
+
+[preview.code]
+bg = "none"
+line_highlight = "none"
