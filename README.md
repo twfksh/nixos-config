@@ -23,7 +23,7 @@ The flake reference is quoted because zsh treats `#` as a glob. New files must b
 - `modules/bundles/`: groups of aspects a host imports (`base`, `workstation`,
   `cli`, `dev`, `desktop`)
 - `modules/features/`: one capability per aspect, grouped by domain
-- `dots/`: plain dotfiles mirroring `~/.config`
+- `dots/`: plain dotfiles mirroring `~/.config`, linked per directory
 - `pkgs/`: optional local derivations
 
 Everything under `modules/` and `hosts/` is imported automatically. Aspect keys
@@ -36,9 +36,16 @@ imported at all.
 
 ## Impure dots
 
-Files under `dots/` are symlinked back into the repository after Hjem
-activation, so edits are live and survive rebuilds. Other Hjem files are made
-writable copies and are replaced on the next rebuild.
+Hjem links each `dots/` directory as a whole (`~/.config/mpv` points at
+`dots/mpv`, and so on), and `hjem-impure` re-points those links at the working
+checkout after activation. Editing, adding or removing files inside a linked
+directory is therefore live and needs no rebuild. Generated config that
+interpolates Nix values (tmux, Zed, direnv) stays as `.text` in its feature
+instead.
+
+Runtime files that applications write into their config directory — mpv's
+`watch_later/`, Noctalia's `noctaliarc`, its shell themes — remain in the
+working tree but are listed in `.gitignore`.
 
 After a rebuild the `hjem-impure@toufiq.service` unit runs automatically. The
 `@toufiq` follows systemd's per-user instance naming, but this is a concrete
@@ -58,5 +65,6 @@ To return to pure Hjem links:
 sudo systemctl start hjem-activate@toufiq.service
 ```
 
-New files under `dots/` must be `git add`ed before the rebuild, otherwise they
-are not part of the store path Hjem links to.
+Adding a new directory under `dots/` still needs a `git add` and one rebuild to
+declare it; after that, every file inside it is live. The same applies to the
+store path Hjem links to: flakes only see git-tracked files.

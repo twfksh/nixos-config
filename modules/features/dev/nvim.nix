@@ -21,11 +21,9 @@ in
     hjem.users.${identity.username} = {
       packages = [ pkgs.neovim ];
 
-      xdg.config.files = {
-        "nvim/init.lua".source = dots + "/nvim/init.lua";
-        "nvim/lua".source = dots + "/nvim/lua";
-        "nvim/after".source = dots + "/nvim/after";
-      };
+      # Link the whole config directory so new files are live without a
+      # rebuild; nvim-pack-lock.json is updated in place by vim.pack.
+      xdg.config.files."nvim".source = dots + "/nvim";
     };
   };
 

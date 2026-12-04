@@ -16,7 +16,7 @@ in
     environment.systemPackages = [ pkgs.zathura_mupdf ];
 
     hjem.users.${identity.username} = {
-      xdg.config.files."zathura/zathurarc".source = dots + "/zathura/zathurarc";
+      xdg.config.files."zathura".source = dots + "/zathura";
 
       xdg.mime-apps.default-applications = {
         "application/pdf" = [ "zathura.desktop" ];

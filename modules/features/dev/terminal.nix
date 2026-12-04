@@ -32,9 +32,8 @@ in
         settings.default = [ "dev.rockorager.monstar.desktop" ];
       };
 
-      hjem.users.${identity.username}.xdg.config.files = {
-        "monstar/config".source = dots + "/terminal/config";
-      };
+      hjem.users.${identity.username}.xdg.config.files."monstar".source =
+        dots + "/terminal";
     };
 
 }

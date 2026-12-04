@@ -31,10 +31,7 @@ in
       "/etc/profiles/per-user/${identity.username}"
     ];
 
-    hjem.users.${identity.username}.xdg.config.files = {
-      "noctalia/config.toml".source = dots + "/noctalia/config.toml";
-      "noctalia/idle.toml".source = dots + "/noctalia/idle.toml";
-      "noctalia/avatar-placeholder.svg".source = dots + "/noctalia/avatar-placeholder.svg";
-    };
+    hjem.users.${identity.username}.xdg.config.files."noctalia".source =
+      dots + "/noctalia";
   };
 }

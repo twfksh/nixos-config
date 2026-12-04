@@ -1,3 +1,11 @@
 /result
 /result-*
 .direnv/
+
+# Runtime state written by apps into directory-linked config dirs. These stay
+# in the working tree (and remain live) but are not versioned.
+dots/mpv/watch_later/
+dots/zathura/noctaliarc
+dots/mango/noctalia.conf
+dots/fastfetch/themes/
+dots/lazygit/themes/

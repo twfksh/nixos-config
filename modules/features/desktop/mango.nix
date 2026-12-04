@@ -20,8 +20,8 @@ in
 
     programs.mango.enable = true;
 
-    hjem.users.${identity.username}.xdg.config.files."mango/config.conf".source =
-      dots + "/mango/config.conf";
+    hjem.users.${identity.username}.xdg.config.files."mango".source =
+      dots + "/mango";
 
     # Mango handles the lid itself (switchbind in dots/mango/config.conf).
     # logind must not suspend on lid close, or it would race the compositor

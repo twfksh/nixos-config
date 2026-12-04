@@ -23,7 +23,10 @@ Repo layout:
 - `dots/`: plain dotfiles, mirroring `~/.config`. Only hand-edited files belong
   here; generated config that interpolates Nix values stays as `.text` in its
   aspect. These files are relinked by hjem-impure, so edits are live; new files
-  must be `git add`ed before a rebuild.
+  must be `git add`ed before a rebuild. Prefer linking a whole directory
+  (`xdg.config.files."app".source = dots + "/app"`) when the app only reads its
+  config, so new files need no rebuild; use per-file entries when Nix generates
+  another file in the same directory. Ignore runtime state the app writes there.
 - `pkgs/`: optional local derivations, outside `import-tree`.
 
 `_`-prefixed files and directories are intentionally not auto-imported by

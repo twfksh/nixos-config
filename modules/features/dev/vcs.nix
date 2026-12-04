@@ -34,7 +34,7 @@ in
           email = "${identity.email}"
         '';
 
-        "lazygit/config.yml".source = dots + "/lazygit/config.yml";
+        "lazygit".source = dots + "/lazygit";
       };
     };
   };

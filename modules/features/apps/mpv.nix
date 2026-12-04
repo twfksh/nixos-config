@@ -15,7 +15,7 @@ in
     environment.systemPackages = [ pkgs.mpv ];
 
     hjem.users.${identity.username} = {
-      xdg.config.files."mpv/mpv.conf".source = dots + "/mpv/mpv.conf";
+      xdg.config.files."mpv".source = dots + "/mpv";
 
       # Video containers open in mpv from Luciole and other apps that ask for
       # the default handler. Audio MIME types stay with fooyin.
