@@ -4,8 +4,8 @@
     "type": "builtin",
     "source": "NixOS2",
     "color": {
-      "1": "#63c8ff",
-      "2": "#63c8e9"
+      "1": "#ffb563",
+      "2": "#ffb563"
     }
   },
   "modules": [
@@ -136,13 +136,13 @@
   ],
   "display": {
     "color": {
-      "keys": "#a4c8ff",
-      "title": "#b4c8e9"
+      "keys": "#ffb59c",
+      "title": "#ffb59c"
     },
     "percent": {
       "color": {
-        "green": "#f5aefe",
-        "yellow": "#a4c8ff",
+        "green": "#e1c64a",
+        "yellow": "#ffb59c",
         "red": "#ffb4ab"
       }
     }
