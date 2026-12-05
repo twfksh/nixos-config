@@ -4,7 +4,7 @@
 # modules/features/system/fonts.nix, so no per-application font list is needed here.
 # The theme is left unset so Monstar follows the desktop light/dark preference.
 
-font-family = OpenMono Nerd
+font-family = JetBrains Mono
 font-size = 13
 background-opacity = 0.9
 copy-on-select = true

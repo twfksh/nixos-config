@@ -1,10 +1,10 @@
 { ... }: {
 
   flake.modules.nixos.fonts = { pkgs, ... }: {
-    # UI font: Ubuntu Sans. Noctalia shell: Inter. Monospace prefers OpenMono
-    # (plain, for editors) and OpenMono Nerd (for terminals, one cell per icon),
-    # with JetBrains Mono, Maple Mono NF and Symbols Nerd Font Mono also
-    # available (the latter supplies icon glyphs the plain fonts lack).
+    # UI font: Ubuntu Sans. Noctalia shell: Inter. Monospace prefers
+    # JetBrainsMono Nerd Font, with plain JetBrains Mono, Maple Mono NF and
+    # Symbols Nerd Font Mono also available (the latter supplies icon glyphs
+    # that the plain font lacks).
     #
     # Noto covers Bengali (Noto Sans/Serif Bengali) and the other non-CJK
     # scripts. CJK and emoji are separate packages. Unifont is the last-resort
@@ -13,7 +13,6 @@
       # UI / shell / monospace
       ubuntu-sans
       inter
-      (callPackage ../../../pkgs/openmono { })
       jetbrains-mono
       nerd-fonts.jetbrains-mono
       nerd-fonts.ubuntu
@@ -59,8 +58,6 @@
           "Noto Serif Bengali"
         ];
         monospace = [
-          "OpenMono"
-          "OpenMono Nerd"
           "JetBrainsMono Nerd Font"
           "JetBrains Mono"
           "Noto Sans Mono"
@@ -75,27 +72,6 @@
       # root element; without it fontconfig rejects the whole file.
       localConf = ''
         <fontconfig>
-        <!-- OpenMono is plain for editors; append Nerd icons and Bengali.
-             OpenMono Nerd already carries its icons, so it only needs Bengali. -->
-        <match target="pattern">
-          <test qual="any" name="family"><string>OpenMono</string></test>
-          <edit name="family" mode="append" binding="strong">
-            <string>Symbols Nerd Font Mono</string>
-          </edit>
-        </match>
-        <match target="pattern">
-          <test qual="any" name="family"><string>OpenMono</string></test>
-          <edit name="family" mode="append" binding="strong">
-            <string>Noto Sans Bengali</string>
-          </edit>
-        </match>
-        <match target="pattern">
-          <test qual="any" name="family"><string>OpenMono Nerd</string></test>
-          <edit name="family" mode="append" binding="strong">
-            <string>Noto Sans Bengali</string>
-          </edit>
-        </match>
-
         <!-- Nerd Font icons for JetBrains Mono. -->
         <match target="pattern">
           <test qual="any" name="family"><string>JetBrains Mono</string></test>

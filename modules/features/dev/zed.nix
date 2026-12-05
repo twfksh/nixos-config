@@ -51,7 +51,7 @@ in
       settings = {
         theme = themeCfg.zedTheme;
         buffer_font_family = themeCfg.monoFont;
-        terminal.font_family = "OpenMono Nerd";
+        terminal.font_family = themeCfg.monoFont;
 
         # Format only the languages explicitly configured below.
         format_on_save = "off";

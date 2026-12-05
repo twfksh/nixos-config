@@ -64,7 +64,7 @@
   config.theme = {
     uiFont = "Ubuntu Sans";
     uiFontSize = 11;
-    monoFont = "OpenMono";
+    monoFont = "JetBrainsMono Nerd Font";
     monoFontSize = 13;
     shellFont = "Inter";
     zedTheme = "macOS Classic Dark";
