@@ -51,6 +51,10 @@ in
       XCURSOR_SIZE = toString themeCfg.cursorSize;
       QT_QPA_PLATFORMTHEME = "kde";
       QT_STYLE_OVERRIDE = themeCfg.qtStyle;
+      # Qt try the native Wayland plugin first and fall back to xcb (XWayland)
+      # when it cannot connect. Without this, Qt apps stay on XWayland even
+      # though qtbase ships libqwayland. NIXOS_OZONE_WL only covers Electron.
+      QT_QPA_PLATFORM = "wayland;xcb";
     };
 
     # System-wide KDE defaults for the keys Noctalia does not write. Noctalia's

@@ -40,9 +40,9 @@ enable_builtin_templates = true
 # both KDE-framework apps and plain Qt apps (see modules/features/system/theming.nix).
 # The `qt` (qt5ct/qt6ct) template is not used.
 builtin_ids              = [ "gtk3", "gtk4", "mango", "luciole", "kcolorscheme" ]
-# The community catalog is fetched on first sync.
-enable_community_templates = true
-community_ids              = [ "zathura" ]
+# Built-in templates cover the palette and GTK/Mango/Luciole; no community
+# templates are used.
+enable_community_templates = false
 
 [bar.main]
 position  = "top"
