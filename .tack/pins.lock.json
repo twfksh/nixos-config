@@ -94,5 +94,11 @@
     "rev": "1dca379fbb131d1a5e4907c0a6005677149f90a0",
     "narHash": "sha256-Cbv4iNvJTXvWcXymiE9zQaDiK6QT6Ov06XxGZeRA3Dc=",
     "lastModified": 1796232591
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://dl.superlogical.com/public/pkgs/rex/nix/stable/1.0.1.tar.gz",
+    "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+    "lastModified": 1796316660
   }
 }

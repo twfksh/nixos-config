@@ -5,6 +5,7 @@
     config.flake.modules.nixos.shell
     config.flake.modules.nixos.terminal
     config.flake.modules.nixos.tmux
+    config.flake.modules.nixos.rex
     config.flake.modules.nixos.nvim
     config.flake.modules.nixos.elio
     config.flake.modules.nixos.vcs

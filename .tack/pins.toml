@@ -85,3 +85,9 @@ url = "github:NixOS/nixos-hardware"
 
 [inputs.nixos-hardware.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz"
+
+[inputs.rex.follows]
+nixpkgs = "nixpkgs"

@@ -26,6 +26,11 @@ in
         (inputs.elio.packages.${pkgs.stdenv.hostPlatform.system}.elio.overrideAttrs (old: {
           buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
         }))
+        # `gio`: elio opens files with `gio open` when it exists and only falls
+        # back to `xdg-open`. Rex panes inherit the long-lived rex server's boot
+        # environment, which has no WAYLAND_DISPLAY, so xdg-open fails with exit
+        # 3. gio launches through the XDG desktop portal and works regardless.
+        pkgs.glib
         pkgs._7zz-rar # archives, comic books and RAR
         pkgs.poppler-utils # PDF page previews
         pkgs.ffmpeg-headless # media metadata, thumbnails, extra image formats

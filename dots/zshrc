@@ -55,6 +55,15 @@ if (( $+commands[elio] )); then
   eval "$(elio shell init zsh)"
 fi
 
+# Monstar supports the Kitty graphics protocol, but rex panes expose themselves
+# as TERM_PROGRAM=rex / TERM=xterm-256color, which elio does not recognise, so
+# it turns inline images and PDF pages off. Force image previews in rex panes
+# only, and not inside tmux, where elio cannot place images through the
+# multiplexer.
+if [[ -n "$REX_BLOCK" && -z "$TMUX" ]]; then
+  export ELIO_IMAGE_PREVIEWS=1
+fi
+
 eval "$(direnv hook zsh)"
 
 # >>> elio shell integration >>>
